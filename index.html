@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucca Gadelha Greco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --ink: #111111;
+      --muted: #5f5f5c;
+      --line: #d9d9d4;
+      --accent: #0047AB;
+      --accent-soft: #eef3fb;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .tab-radio { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+
+    .shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
+
+    nav { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; align-items: center; }
+
+    .nav-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .nav-label:hover { color: var(--ink); }
+    .nav-ext { color: var(--accent); }
+    .nav-ext:hover { border-bottom-color: var(--accent); }
+
+    #tab-perfil:checked ~ .shell header label[for="tab-perfil"],
+    #tab-pesquisa:checked ~ .shell header label[for="tab-pesquisa"],
+    #tab-arte:checked ~ .shell header label[for="tab-arte"],
+    #tab-codigo:checked ~ .shell header label[for="tab-codigo"],
+    #tab-contato:checked ~ .shell header label[for="tab-contato"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    main { flex: 1; padding: 36px 0 56px; display: flex; flex-direction: column; }
+    .view { display: none; }
+
+    #tab-perfil:checked ~ .shell main #view-perfil,
+    #tab-pesquisa:checked ~ .shell main #view-pesquisa,
+    #tab-arte:checked ~ .shell main #view-arte,
+    #tab-codigo:checked ~ .shell main #view-codigo,
+    #tab-contato:checked ~ .shell main #view-contato {
+      display: block;
+    }
+
+    /* Static non-scrolling Perfil on desktop */
+    #tab-perfil:checked ~ .shell main {
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .lang-switch { display: flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .lang-btn { padding: 3px 6px; color: var(--muted); border: 1px solid transparent; }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { color: var(--accent); border-color: var(--accent); font-weight: 500; }
+
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px; }
+    .section-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+    .sub-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-top: 48px; display: flex; justify-content: space-between; align-items: center; }
+    .sub-heading:first-of-type { margin-top: 32px; }
+
+    /* Compact Hero Split so Perfil fits comfortably in 100vh without scrolling */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4.4vw, 50px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; margin-bottom: 14px; }
+    .hero-role { font-size: 16px; line-height: 1.48; color: var(--ink); margin-bottom: 14px; max-width: 56ch; }
+    .hero-bio { color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 58ch; margin-bottom: 22px; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+    .meta-cell { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+    .meta-cell:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+    .meta-k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+    .meta-v { font-size: 13px; color: var(--ink); line-height: 1.4; }
+
+    .photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-width: 310px;
+      max-height: calc(100vh - 210px);
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px;
+      background: linear-gradient(to right, rgba(0, 71, 171, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 71, 171, 0.04) 1px, transparent 1px), var(--surface);
+      background-size: 24px 24px;
+    }
+    .ph-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .ph-desc { font-size: 12.5px; color: var(--muted); max-width: 24ch; line-height: 1.45; }
+    .photo-caption {
+      width: 100%;
+      max-width: 310px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+
+    .index-list { width: 100%; }
+    .index-row { display: grid; grid-template-columns: 96px 1fr 180px; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: background 0.12s ease, padding-left 0.12s ease; }
+    .index-row.clickable { cursor: pointer; }
+    .index-row.clickable:hover { background: var(--accent-soft); padding-left: 10px; }
+    .index-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .index-title { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
+    .index-sub { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .index-meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); text-align: right; }
+    .doi-link { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--accent); border-bottom: 1px solid rgba(0, 71, 171, 0.35); display: inline-block; margin-top: 4px; }
+    .doi-link:hover { border-bottom-color: var(--accent); }
+
+    .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 6px 12px; border: 1px solid var(--line); color: var(--muted); }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    .gh-connector { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; margin: 24px 0 12px; }
+    .gh-input { border: 1px solid var(--ink); background: #fff; padding: 7px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 220px; flex: 1; max-width: 300px; }
+    .gh-btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 7px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+    .gh-btn:hover { background: #003582; border-color: #003582; }
+    .gh-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-left: auto; }
+
+    .readme-box { border: 1px solid var(--ink); background: var(--surface); padding: 24px 28px; margin-top: 20px; }
+    .readme-box pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; background: #fff; border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; margin: 16px 0; }
+    .reader { max-width: 740px; }
+    .back-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 24px; display: inline-block; }
+    .reader-meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 28px; display: flex; gap: 18px; flex-wrap: wrap; }
+    .reader-body p { font-size: 16px; line-height: 1.78; margin-bottom: 18px; color: #1f1f1d; }
+
+    .art-block { border-bottom: 1px solid var(--line); padding: 28px 0; display: grid; grid-template-columns: 180px 1fr; gap: 32px; }
+    .art-period { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+    .art-loc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .art-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .art-role { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .art-desc { font-size: 14.5px; color: #2b2b28; line-height: 1.65; max-width: 62ch; }
+    .archive-placeholder { margin-top: 32px; border: 1px dashed var(--line); padding: 24px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 28px; }
+    .contact-email { font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 2.8vw, 28px); font-weight: 500; color: var(--accent); letter-spacing: -0.02em; word-break: break-all; border-bottom: 1px solid rgba(0, 71, 171, 0.35); display: inline-block; margin-bottom: 14px; }
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: background 0.12s ease, padding-left 0.12s ease, color 0.12s ease;
+    }
+    .link-row:hover {
+      background: var(--accent-soft);
+      padding-left: 10px;
+      color: var(--accent);
+    }
+    .link-row span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .link-row:hover span:last-child { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--ink);
+      padding: 16px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      header { grid-template-columns: 1fr auto; }
+      nav { grid-column: 1 / -1; order: 3; justify-content: flex-start; gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .hero-split, .contact-grid, .art-block { grid-template-columns: 1fr; gap: 28px; }
+      .photo-col { align-items: flex-start; }
+      .photo-frame, .photo-caption { max-width: 280px; }
+      .index-row { grid-template-columns: 1fr; gap: 4px; }
+      .index-meta { text-align: left; }
+      .gh-status { margin-left: 0; width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 0 18px; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .meta-cell:nth-child(even) { padding-left: 0; border-left: none; }
+    }
+  </style>
+</head>
+<body>
+  <input class="tab-radio" type="radio" name="site-tab" id="tab-perfil" checked>
+  <input class="tab-radio" type="radio" name="site-tab" id="tab-pesquisa">
+  <input class="tab-radio" type="radio" name="site-tab" id="tab-arte">
+  <input class="tab-radio" type="radio" name="site-tab" id="tab-codigo">
+  <input class="tab-radio" type="radio" name="site-tab" id="tab-contato">
+
+  <div class="shell">
+    <header>
+      <label class="brand" for="tab-perfil">
+        <span class="brand-dot"></span>
+        <span>Lucca Gadelha Greco</span>
+      </label>
+
+      <nav aria-label="Navegação principal">
+        <label class="nav-label" for="tab-perfil" data-i18n="nav_perfil">Perfil</label>
+        <label class="nav-label" for="tab-pesquisa" data-i18n="nav_pesquisa">Pesquisa</label>
+        <label class="nav-label" for="tab-arte" data-i18n="nav_arte">Arte</label>
+        <label class="nav-label" for="tab-codigo" data-i18n="nav_codigo">Código</label>
+        <a class="nav-label nav-ext" href="https://luccaggreco.github.io/communis-notitia" target="_blank" rel="noopener">Blog ↗</a>
+        <label class="nav-label" for="tab-contato" data-i18n="nav_contato">Contato</label>
+      </nav>
+
+      <div class="lang-switch" aria-label="Idioma">
+        <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-perfil" class="view">
+        <div class="hero-split">
+          <div>
+            <div class="section-label" data-i18n="hero_label">Perfil · Paris</div>
+            <h1 class="hero-name">Lucca Gadelha Greco</h1>
+            <p class="hero-role" data-i18n="hero_role">
+              Pesquisador em filosofia da linguagem, ciências cognitivas e linguística teórica, experimental e computacional. Violinista e teremista dedicado à improvisação não idiomática.
+            </p>
+            <p class="hero-bio" data-i18n="hero_bio">
+              Atualmente curso a licenciatura em Linguística (percurso LTEI) na Université Paris Cité. Sou mestre em Filosofia pela Universidade de Brasília, com dissertação sobre as fontes cartesianas de Noam Chomsky, e integro o grupo de pesquisa Mente em Ação.
+            </p>
+            <div class="meta-grid">
+              <div class="meta-cell">
+                <div class="meta-k" data-i18n="meta_affil_k">Afiliação atual</div>
+                <div class="meta-v">Université Paris Cité (LTEI) · 2026–2027</div>
+              </div>
+              <div class="meta-cell">
+                <div class="meta-k" data-i18n="meta_group_k">Grupo de pesquisa</div>
+                <div class="meta-v">Mente em Ação (UnB) · 2024–presente</div>
+              </div>
+              <div class="meta-cell">
+                <div class="meta-k" data-i18n="meta_deg_k">Formação</div>
+                <div class="meta-v" data-i18n="meta_deg_v">Mestre em Filosofia (UnB, 2026) · Lic. em Letras-Francês (UnB, 2023)</div>
+              </div>
+              <div class="meta-cell">
+                <div class="meta-k" data-i18n="meta_contact_k">Contato</div>
+                <div class="meta-v mono" style="font-size:12px;">lucca.gadelha-greco@etu.u-paris.fr</div>
+              </div>
+            </div>
+          </div>
+          <div class="photo-col">
+            <div class="photo-frame">
+              <div class="photo-placeholder">
+                <div class="ph-title" data-i18n="ph_title">Retrato Profissional</div>
+                <div class="ph-desc" data-i18n="ph_desc">Espaço reservado para fotografia (4:5).</div>
+              </div>
+              <img src="retrato.jpg" alt="Lucca Gadelha Greco" />
+            </div>
+            <div class="photo-caption">
+              <span data-i18n="photo_cap">Foto: [Crédito do fotógrafo]</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-pesquisa" class="view">
+        <div class="section-label" data-i18n="res_label">Arquivo acadêmico</div>
+        <h2 class="section-heading" data-i18n="res_heading">Pesquisa, publicações e formação</h2>
+
+        <div class="sub-heading"><span data-i18n="res_int_h">Interesses de pesquisa</span><span>04</span></div>
+        <div class="index-list">
+          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">01</div><div class="index-title" data-i18n="int_1">Cognição musical e improvisação não idiomática</div></div>
+          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">02</div><div class="index-title" data-i18n="int_2">Linguística formal e cognitiva</div></div>
+          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">03</div><div class="index-title" data-i18n="int_3">Epistemologia das ciências cognitivas</div></div>
+          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">04</div><div class="index-title" data-i18n="int_4">Filosofia do século XVII</div></div>
+        </div>
+
+        <div class="sub-heading"><span data-i18n="res_pubs_h">Publicações em periódicos e anais</span><span>03</span></div>
+        <div class="index-list">
+          <div class="index-row">
+            <div class="index-date">2026</div>
+            <div>
+              <div class="index-title">Three Epistemic Impasses in Psychology</div>
+              <span class="index-sub">Revista de Filosofia Moderna e Contemporânea, v. 14, n. 1.</span>
+              <a class="doi-link" href="https://doi.org/10.26512/2317-9570.2026.v14.n01.e60685" target="_blank" rel="noopener">DOI: 10.26512/2317-9570.2026.v14.n01.e60685 ↗</a>
+            </div>
+            <div class="index-meta" data-i18n="pub_journal">Artigo</div>
+          </div>
+          <div class="index-row">
+            <div class="index-date">2026</div>
+            <div>
+              <div class="index-title">União Substancial e Conhecimento por Signos em Descartes</div>
+              <span class="index-sub">In: BATTISTI, César A. (Org.), Leituras Cartesianas. Coleção XX Encontro da ANPOF.</span>
+              <a class="doi-link" href="https://doi.org/10.58942/eqs.230" target="_blank" rel="noopener">DOI: 10.58942/eqs.230 ↗</a>
+            </div>
+            <div class="index-meta" data-i18n="pub_chapter">Capítulo / Anais</div>
+          </div>
+          <div class="index-row">
+            <div class="index-date">2025</div>
+            <div>
+              <div class="index-title">Abstraction as Methodology: Chomsky and the Theoretical Boundaries of Embodied Cognition</div>
+              <span class="index-sub">Controvérsia, v. 21, n. 3.</span>
+              <a class="doi-link" href="https://doi.org/10.4013/con.2025.213.11" target="_blank" rel="noopener">DOI: 10.4013/con.2025.213.11 ↗</a>
+            </div>
+            <div class="index-meta" data-i18n="pub_journal">Artigo</div>
+          </div>
+        </div>
+
+        <div class="sub-heading"><span data-i18n="res_talks_h">Comunicações em eventos</span><span>06</span></div>
+        <div class="index-list">
+          <div class="index-row"><div class="index-date">2025-12</div><div><div class="index-title">The Status of Signs in Cartesian Philosophy</div><span class="index-sub">IV Conference of the Center for Cartesian Studies, Federal University of Uberlândia (UFU).</span></div><div class="index-meta">Uberlândia, BR</div></div>
+          <div class="index-row"><div class="index-date">2025-11</div><div><div class="index-title">Abstraction as Methodology: Chomsky and the Theoretical Limits of Embodied Cognition</div><span class="index-sub">Meeting with the International Federation of Philosophical Societies (FISP).</span></div><div class="index-meta">FISP</div></div>
+          <div class="index-row"><div class="index-date">2025-10</div><div><div class="index-title">Affect Theory and the Expansion of Chomsky's Methodological Naturalism</div><span class="index-sub">III Annual Web Conference of the International Society for the Philosophy of the Sciences of the Mind (ISPSM).</span></div><div class="index-meta">ISPSM</div></div>
+          <div class="index-row"><div class="index-date">2025-09</div><div><div class="index-title">Explanatory Affect Theory: Heuristics of a Lakatosian Program</div><span class="index-sub">III Meeting of the Graduate Program in Philosophy, University of Brasília (UnB).</span></div><div class="index-meta">UnB</div></div>
+          <div class="index-row"><div class="index-date">2024-12</div><div><div class="index-title">The Cartesian Sources of Noam Chomsky</div><span class="index-sub">IX Philosophy Week of the Graduate Program in Philosophy, Federal University of Pernambuco (UFPE).</span></div><div class="index-meta">Recife, BR</div></div>
+          <div class="index-row"><div class="index-date">2024-10</div><div><div class="index-title">Substantial Union and Knowledge through Signs in Descartes</div><span class="index-sub">XX Meeting of the National Association of Graduate Studies in Philosophy (ANPOF).</span></div><div class="index-meta">ANPOF</div></div>
+        </div>
+
+        <div class="sub-heading"><span data-i18n="res_edu_h">Formação acadêmica</span><span>04</span></div>
+        <div class="index-list">
+          <div class="index-row"><div class="index-date">2026–2027</div><div><div class="index-title">Université Paris Cité — UFR Linguistique</div><span class="index-sub" data-i18n="edu_1">Licenciatura em Linguística (percurso Teórico, Experimental e Computacional — LTEI).</span></div><div class="index-meta">Paris</div></div>
+          <div class="index-row"><div class="index-date">2024–2026</div><div><div class="index-title">Universidade de Brasília — Instituto de Ciências Humanas</div><span class="index-sub" data-i18n="edu_2">Mestrado em Filosofia (orient. André Leclerc). Dissertação: The Cartesian Sources of Noam Chomsky.</span></div><div class="index-meta">UnB</div></div>
+          <div class="index-row"><div class="index-date">2020–2023</div><div><div class="index-title">Universidade de Brasília — Instituto de Letras</div><span class="index-sub" data-i18n="edu_3">Licenciatura / Bacharelado em Língua e Literatura Francesa.</span></div><div class="index-meta">UnB</div></div>
+          <div class="index-row"><div class="index-date">2017–2019</div><div><div class="index-title">ETEC Parque Belém</div><span class="index-sub" data-i18n="edu_4">Ensino Médio Técnico em Informática para Internet.</span></div><div class="index-meta">São Paulo, BR</div></div>
+        </div>
+
+        <div class="sub-heading"><span data-i18n="res_teach_h">Experiência de ensino</span><span>03</span></div>
+        <div class="index-list">
+          <div class="index-row"><div class="index-date">2025</div><div><div class="index-title" data-i18n="t_1_t">Estágio-docência — Teorias Filosóficas da Linguagem</div><span class="index-sub">Universidade de Brasília, Departamento de Filosofia.</span></div><div class="index-meta">Abr–Jul 2025</div></div>
+          <div class="index-row"><div class="index-date">2024–2025</div><div><div class="index-title" data-i18n="t_2_t">Instrutor voluntário — História da Língua Francesa e Francês Oral e Escrito 3 (B1)</div><span class="index-sub">Universidade de Brasília, Departamento de Línguas Estrangeiras e Tradução.</span></div><div class="index-meta">Mar 2024–Mar 2025</div></div>
+          <div class="index-row"><div class="index-date">2023</div><div><div class="index-title" data-i18n="t_3_t">Estagiário de ensino de francês — Francês Básico 2 (A2)</div><span class="index-sub">Universidade de Brasília, UnB Idiomas.</span></div><div class="index-meta">Fev–Jul 2023</div></div>
+        </div>
+      </section>
+
+      <section id="view-arte" class="view">
+        <div class="section-label" data-i18n="art_label">Prática musical e sonora</div>
+        <h2 class="section-heading" data-i18n="art_heading">Improvisação, teatro e som</h2>
+        <p style="color:var(--muted); max-width:64ch; font-size:15px; margin-bottom:24px;" data-i18n="art_intro">
+          Minha prática artística dialoga diretamente com a pesquisa em cognição musical, notação gráfica e improvisação não idiomática.
+        </p>
+        <div class="sub-heading"><span data-i18n="art_exp_h">Atuação e coletivos</span><span>02</span></div>
+        <article class="art-block">
+          <div><div class="art-period">2025-05 — 2026-07</div><div class="art-loc">UnB</div></div>
+          <div>
+            <h3 class="art-title">Laboratório de Improvisação Objeto e Processo (UnB)</h3>
+            <div class="art-role" data-i18n="art_1_role">Violinista e teremista</div>
+            <p class="art-desc" data-i18n="art_1_desc">Grupo universitário de pesquisa e performance dedicado à música improvisada não idiomática, explorando escuta coletiva, gestualidade e timbres estendidos no violino e no teremim.</p>
+          </div>
+        </article>
+        <article class="art-block">
+          <div><div class="art-period">2022 — 2026</div><div class="art-loc">UnB</div></div>
+          <div>
+            <h3 class="art-title">En Classe et en Scène (UnB)</h3>
+            <div class="art-role" data-i18n="art_2_role">Ator, compositor e sound designer</div>
+            <p class="art-desc" data-i18n="art_2_desc">Grupo universitário de teatro em língua francesa; criação de desenho sonoro original e partituras gráficas para montagens cênicas.</p>
+          </div>
+        </article>
+        <div class="archive-placeholder">
+          <strong class="mono" style="font-size:11px; color:var(--accent); display:block; margin-bottom:6px;" data-i18n="art_ph_k">ARQUIVO DE ÁUDIO & PARTITURAS</strong>
+          <span data-i18n="art_ph_v">Espaço pronto para incorporar gravações de improvisações (SoundCloud/Bandcamp ou áudio), imagens de partituras gráficas e registros de cena.</span>
+        </div>
+      </section>
+
+      <section id="view-codigo" class="view">
+        <div id="codigo-list-view">
+          <div class="section-label" data-i18n="code_label">GitHub · Simulação ao vivo</div>
+          <h2 class="section-heading" data-i18n="code_heading">Código & Repositórios</h2>
+          <p style="color:var(--muted); max-width:64ch; font-size:14.5px;" data-i18n="code_intro">
+            Prévia interativa de como a página puxa seus repositórios diretamente da API pública do GitHub. Clique em qualquer repositório para abrir o README simulado.
+          </p>
+          <div class="gh-connector">
+            <input type="text" id="gh-username" class="gh-input" placeholder="seu-usuario-github" aria-label="Usuário do GitHub" />
+            <button type="button" id="gh-load-btn" class="gh-btn" data-i18n="code_load_btn">Conectar GitHub</button>
+            <button type="button" id="gh-demo-btn" class="filter-btn" data-i18n="code_demo_btn">Usar simulação</button>
+            <span class="gh-status" id="gh-status" data-i18n="code_status_sim">Modo simulação · 4 repos</span>
+          </div>
+          <div class="index-list" id="repos-container">
+            <div class="index-row clickable" data-repo-idx="0"><div class="index-date">2026-12-18</div><div><div class="index-title mono" style="font-size:14.5px;">ngram-lang-id</div><span class="index-sub">Detecção automática de línguas e variedades próximas usando perfis de n-gramas de caracteres.</span></div><div class="index-meta">Python · ★ 12</div></div>
+            <div class="index-row clickable" data-repo-idx="1"><div class="index-date">2026-10-02</div><div><div class="index-title mono" style="font-size:14.5px;">graphic-score-lab</div><span class="index-sub">Gerador minimalista de partituras gráficas em SVG para ensaios de improvisação não idiomática.</span></div><div class="index-meta">JavaScript · ★ 8</div></div>
+            <div class="index-row clickable" data-repo-idx="2"><div class="index-date">2026-08-21</div><div><div class="index-title mono" style="font-size:14.5px;">praat-phonetics-kit</div><span class="index-sub">Scripts auxiliares para extração rápida de formantes e contornos de F0 a partir de arquivos TextGrid.</span></div><div class="index-meta">Python · ★ 5</div></div>
+            <div class="index-row clickable" data-repo-idx="3"><div class="index-date">2026-03-06</div><div><div class="index-title mono" style="font-size:14.5px;">cartesian-chomsky-tex</div><span class="index-sub">Template LaTeX e bibliografia comentada da dissertação As fontes cartesianas de Noam Chomsky.</span></div><div class="index-meta">TeX · ★ 14</div></div>
+          </div>
+        </div>
+        <article id="codigo-reader-view" class="reader" style="display:none;">
+          <button type="button" class="back-btn" id="back-to-repos" data-i18n="back_repos">← Voltar para Código</button>
+          <div class="section-label" id="repo-lang"></div>
+          <h2 class="section-heading" id="repo-name"></h2>
+          <div class="reader-meta"><span id="repo-updated"></span><span id="repo-stars"></span><span id="repo-link-wrap"></span></div>
+          <div class="readme-box"><div class="mono" style="font-size:11px; color:var(--accent); margin-bottom:10px;">README.md</div><div class="reader-body" id="repo-readme"></div></div>
+        </article>
+      </section>
+
+      <section id="view-contato" class="view">
+        <div class="section-label" data-i18n="con_label">Correspondência</div>
+        <h2 class="section-heading" data-i18n="con_heading">Contato</h2>
+        <div class="contact-grid">
+          <div>
+            <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px; max-width:44ch;" data-i18n="con_desc">Para consultas acadêmicas, colaborações de pesquisa, convites para palestras ou projetos musicais e sonoros, escreva diretamente para:</p>
+            <a class="contact-email" href="mailto:lucca.gadelha-greco@etu.u-paris.fr">lucca.gadelha-greco@etu.u-paris.fr</a>
+            <div class="mono" style="font-size:12px; color:var(--muted); margin-top:8px;" data-i18n="con_loc">Paris</div>
+          </div>
+          <div>
+            <div class="sub-heading" style="margin-top:0;"><span data-i18n="con_links_h">Perfis e índices</span><span>04</span></div>
+            <a class="link-row" href="https://orcid.org/0009-0006-9721-6829" target="_blank" rel="noopener">
+              <span>ORCID</span>
+              <span>↗</span>
+            </a>
+            <a class="link-row" href="https://www.researchgate.net/profile/Lucca-Gadelha-Greco" target="_blank" rel="noopener">
+              <span>ResearchGate</span>
+              <span>↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/luccaggreco" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <span>↗</span>
+            </a>
+            <a class="link-row" href="https://www.linkedin.com/in/lucca-gadelha-greco" target="_blank" rel="noopener">
+              <span>LinkedIn</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2027 Lucca Gadelha Greco</span>
+      <span>Paris</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var i18n = {
+        pt: {
+          nav_perfil: 'Perfil', nav_pesquisa: 'Pesquisa', nav_arte: 'Arte', nav_codigo: 'Código', nav_contato: 'Contato',
+          hero_label: 'Perfil · Paris',
+          hero_role: 'Pesquisador em filosofia da linguagem, ciências cognitivas e linguística teórica, experimental e computacional. Violinista e teremista dedicado à improvisação não idiomática.',
+          hero_bio: 'Atualmente curso a licenciatura em Linguística (percurso LTEI) na Université Paris Cité. Sou mestre em Filosofia pela Universidade de Brasília, com dissertação sobre as fontes cartesianas de Noam Chomsky, e integro o grupo de pesquisa Mente em Ação.',
+          meta_affil_k: 'Afiliação atual', meta_group_k: 'Grupo de pesquisa', meta_deg_k: 'Formação',
+          meta_deg_v: 'Mestre em Filosofia (UnB, 2026) · Lic. em Letras-Francês (UnB, 2023)', meta_contact_k: 'Contato',
+          ph_title: 'Retrato Profissional', ph_desc: 'Espaço reservado para fotografia (4:5).', photo_cap: 'Foto: [Crédito do fotógrafo]',
+          res_label: 'Arquivo acadêmico', res_heading: 'Pesquisa, publicações e formação', res_int_h: 'Interesses de pesquisa',
+          int_1: 'Cognição musical e improvisação não idiomática', int_2: 'Linguística formal e cognitiva', int_3: 'Epistemologia das ciências cognitivas', int_4: 'Filosofia do século XVII',
+          res_pubs_h: 'Publicações em periódicos e anais', pub_journal: 'Artigo', pub_chapter: 'Capítulo / Anais', res_talks_h: 'Comunicações em eventos', res_edu_h: 'Formação acadêmica',
+          edu_1: 'Licenciatura em Linguística (percurso Teórico, Experimental e Computacional — LTEI).', edu_2: 'Mestrado em Filosofia (orient. André Leclerc). Dissertação: The Cartesian Sources of Noam Chomsky.', edu_3: 'Licenciatura / Bacharelado em Língua e Literatura Francesa.', edu_4: 'Ensino Médio Técnico em Informática para Internet.',
+          res_teach_h: 'Experiência de ensino', t_1_t: 'Estágio-docência — Teorias Filosóficas da Linguagem', t_2_t: 'Instrutor voluntário — História da Língua Francesa e Francês Oral e Escrito 3 (B1)', t_3_t: 'Estagiário de ensino de francês — Francês Básico 2 (A2)',
+          art_label: 'Prática musical e sonora', art_heading: 'Improvisação, teatro e som', art_intro: 'Minha prática artística dialoga diretamente com a pesquisa em cognição musical, notação gráfica e improvisação não idiomática.', art_exp_h: 'Atuação e coletivos',
+          art_1_role: 'Violinista e teremista', art_1_desc: 'Grupo universitário de pesquisa e performance dedicado à música improvisada não idiomática, explorando escuta coletiva, gestualidade e timbres estendidos no violino e no teremim.',
+          art_2_role: 'Ator, compositor e sound designer', art_2_desc: 'Grupo universitário de teatro em língua francesa; criação de desenho sonoro original e partituras gráficas para montagens cênicas.',
+          art_ph_k: 'ARQUIVO DE ÁUDIO & PARTITURAS', art_ph_v: 'Espaço pronto para incorporar gravações de improvisações (SoundCloud/Bandcamp ou áudio), imagens de partituras gráficas e registros de cena.',
+          code_label: 'GitHub · Simulação ao vivo', code_heading: 'Código & Repositórios', code_intro: 'Prévia interativa de como a página puxa seus repositórios diretamente da API pública do GitHub. Clique em qualquer repositório para abrir o README simulado.',
+          code_load_btn: 'Conectar GitHub', code_demo_btn: 'Usar simulação', code_status_sim: 'Modo simulação · 4 repos', back_repos: '← Voltar para Código',
+          con_label: 'Correspondência', con_heading: 'Contato', con_desc: 'Para consultas acadêmicas, colaborações de pesquisa, convites para palestras ou projetos musicais e sonoros, escreva diretamente para:', con_loc: 'Paris', con_links_h: 'Perfis e índices'
+        },
+        fr: {
+          nav_perfil: 'Profil', nav_pesquisa: 'Recherche', nav_arte: 'Art', nav_codigo: 'Code', nav_contato: 'Contact',
+          hero_label: 'Profil · Paris',
+          hero_role: 'Chercheur en philosophie du langage, sciences cognitives et linguistique théorique, expérimentale et informatique. Violoniste et thérémiste dédié à l’improvisation non idiomatique.',
+          hero_bio: 'Actuellement étudiant en Licence de Linguistique (parcours LTEI) à l’Université Paris Cité. Titulaire d’un Master en Philosophie de l’Université de Brasília (sources cartésiennes de Noam Chomsky), je suis membre du groupe de recherche Mente em Ação.',
+          meta_affil_k: 'Affiliation actuelle', meta_group_k: 'Groupe de recherche', meta_deg_k: 'Formation',
+          meta_deg_v: 'Master en Philosophie (UnB, 2026) · Licence de Lettres Françaises (UnB, 2023)', meta_contact_k: 'Contact',
+          ph_title: 'Portrait Professionnel', ph_desc: 'Espace réservé pour une photographie (4:5).', photo_cap: 'Photo : [Crédit photographe]',
+          res_label: 'Archive académique', res_heading: 'Recherche, publications et formation', res_int_h: 'Intérêts de recherche',
+          int_1: 'Cognition musicale et improvisation non idiomatique', int_2: 'Linguistique formelle et cognitive', int_3: 'Épistémologie des sciences cognitives', int_4: 'Philosophie du XVIIe siècle',
+          res_pubs_h: 'Publications et actes', pub_journal: 'Article', pub_chapter: 'Chapitre / Actes', res_talks_h: 'Communications', res_edu_h: 'Formation académique',
+          edu_1: 'Licence en Linguistique (parcours Théorique, Expérimental et Informatique — LTEI).', edu_2: 'Master en Philosophie (dir. André Leclerc). Mémoire : The Cartesian Sources of Noam Chomsky.', edu_3: 'Licence en Langue et Littérature Françaises.', edu_4: 'Diplôme technique en Informatique pour Internet.',
+          res_teach_h: 'Enseignement', t_1_t: 'Assistant d’enseignement — Théories philosophiques du langage', t_2_t: 'Instructeur bénévole — Histoire de la langue française et Français oral et écrit 3 (B1)', t_3_t: 'Stagiaire en enseignement du français — Français de base 2 (A2)',
+          art_label: 'Pratique musicale et sonore', art_heading: 'Improvisation, théâtre et son', art_intro: 'Ma pratique artistique dialogue directement avec mes recherches en cognition musicale, notation graphique et improvisation non idiomatique.', art_exp_h: 'Collectifs et projets',
+          art_1_role: 'Violoniste et thérémiste', art_1_desc: 'Groupe universitaire de recherche et performance dédié à la musique improvisée non idiomatique, explorant écoute collective, gestualité et timbres étendus.',
+          art_2_role: 'Comédien, compositeur et designer sonore', art_2_desc: 'Troupe universitaire de théâtre francophone ; création sonore originale et partitions graphiques pour la scène.',
+          art_ph_k: 'ARCHIVE AUDIO & PARTITIONS', art_ph_v: 'Espace prêt à accueillir des enregistrements (SoundCloud/Bandcamp ou audio), partitions graphiques et archives scéniques.',
+          code_label: 'GitHub · Simulation en direct', code_heading: 'Code & Dépôts', code_intro: 'Aperçu interactif de la façon dont la page récupère vos dépôts directement depuis l’API publique de GitHub. Cliquez sur un dépôt pour lire son README simulé.',
+          code_load_btn: 'Connecter GitHub', code_demo_btn: 'Utiliser la simulation', code_status_sim: 'Mode simulation · 4 dépôts', back_repos: '← Retour au Code',
+          con_label: 'Correspondance', con_heading: 'Contact', con_desc: 'Pour toute demande académique, collaboration de recherche, invitation ou projet musical et sonore :', con_loc: 'Paris', con_links_h: 'Profils et index'
+        },
+        en: {
+          nav_perfil: 'Profile', nav_pesquisa: 'Research', nav_arte: 'Art', nav_codigo: 'Code', nav_contato: 'Contact',
+          hero_label: 'Profile · Paris',
+          hero_role: 'Researcher in philosophy of language, cognitive science, and theoretical, experimental, and computational linguistics. Violinist and thereminist working in non-idiomatic improvisation.',
+          hero_bio: 'Currently pursuing a BA in Linguistics (LTEI track) at Université Paris Cité. I hold an MA in Philosophy from the University of Brasília (on the Cartesian sources of Noam Chomsky) and am a member of the Mente em Ação research group.',
+          meta_affil_k: 'Current affiliation', meta_group_k: 'Research group', meta_deg_k: 'Education',
+          meta_deg_v: 'MA in Philosophy (UnB, 2026) · BA in French (UnB, 2023)', meta_contact_k: 'Contact',
+          ph_title: 'Professional Portrait', ph_desc: 'Reserved space for a photograph (4:5).', photo_cap: 'Photo: [Photographer credit]',
+          res_label: 'Academic archive', res_heading: 'Research, publications, and education', res_int_h: 'Research interests',
+          int_1: 'Music cognition and non-idiomatic improvisation', int_2: 'Formal and cognitive linguistics', int_3: 'Epistemology of cognitive science', int_4: 'Seventeenth-century philosophy',
+          res_pubs_h: 'Journal publications & proceedings', pub_journal: 'Article', pub_chapter: 'Chapter / Proceedings', res_talks_h: 'Refereed conference presentations', res_edu_h: 'Education & degrees',
+          edu_1: 'BA in Linguistics (Theoretical, Experimental and Computational Linguistics track — LTEI).', edu_2: 'MA in Philosophy (adv. André Leclerc). Thesis: The Cartesian Sources of Noam Chomsky.', edu_3: 'BA in French Language and Literature.', edu_4: 'Technical High School Diploma in Internet Computing.',
+          res_teach_h: 'Teaching experience', t_1_t: 'Teaching Assistant — Philosophical Theories of Language', t_2_t: 'Volunteer Instructor — History of the French Language & Spoken and Written French 3 (B1)', t_3_t: 'French Language Teaching Intern — Basic French 2 (A2)',
+          art_label: 'Artistic & musical practice', art_heading: 'Improvisation, theater, and sound', art_intro: 'My artistic practice engages directly with my research in music cognition, graphic notation, and non-idiomatic improvisation.', art_exp_h: 'Ensembles & projects',
+          art_1_role: 'Violinist & thereminist', art_1_desc: 'University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.',
+          art_2_role: 'Actor, composer & sound designer', art_2_desc: 'French-language university theater group; original sound design and graphic scores for stage productions.',
+          art_ph_k: 'AUDIO & SCORE ARCHIVE', art_ph_v: 'Ready for embedded improvisation recordings (SoundCloud/Bandcamp or audio), graphic scores, and stage documentation.',
+          code_label: 'GitHub · Live simulation', code_heading: 'Code & Repositories', code_intro: 'Interactive preview of how the page pulls repositories directly from the public GitHub API. Click any repository to inspect its simulated README.',
+          code_load_btn: 'Connect GitHub', code_demo_btn: 'Use simulation', code_status_sim: 'Simulation mode · 4 repos', back_repos: '← Back to Code',
+          con_label: 'Correspondence', con_heading: 'Contact', con_desc: 'For academic enquiries, research collaborations, talks, or musical and sound projects, write directly to:', con_loc: 'Paris', con_links_h: 'Profiles & indices'
+        }
+      };
+
+      var simulatedRepos = [
+        { name: 'ngram-lang-id', language: 'Python', updated: '2026-12-18', stars: 12,
+          desc: { pt: 'Detecção automática de línguas e variedades próximas usando perfis de n-gramas de caracteres.', fr: 'Détection automatique de la langue et de variétés proches par profils de n-grammes de caractères.', en: 'Automatic language and close-variety detection using character n-gram profiles.' },
+          readme: { pt: '<p>Experimento em linguística computacional voltado à classificação de textos curtos com base em frequências de n-gramas de caracteres.</p><pre>python detect.py --n 3 --corpus data/samples.txt</pre>', fr: '<p>Expérience de linguistique informatique dédiée à la classification de textes courts par n-grammes de caractères.</p><pre>python detect.py --n 3 --corpus data/samples.txt</pre>', en: '<p>Computational linguistics experiment for classifying short texts using character n-gram profiles.</p><pre>python detect.py --n 3 --corpus data/samples.txt</pre>' } },
+        { name: 'graphic-score-lab', language: 'JavaScript', updated: '2026-10-02', stars: 8,
+          desc: { pt: 'Gerador minimalista de partituras gráficas em SVG para ensaios de improvisação não idiomática.', fr: 'Générateur minimaliste de partitions graphiques en SVG pour l’improvisation non idiomatique.', en: 'Minimalist SVG graphic score generator for non-idiomatic improvisation rehearsals.' },
+          readme: { pt: '<p>Ferramenta web simples que produz blocos de densidade, gestos e silêncios em SVG para leitura coletiva.</p><pre>open index.html</pre>', fr: '<p>Outil web simple générant des blocs de densité, gestes et silences en SVG.</p><pre>open index.html</pre>', en: '<p>Simple web tool generating SVG density blocks, gestures, and silences.</p><pre>open index.html</pre>' } },
+        { name: 'praat-phonetics-kit', language: 'Python', updated: '2026-08-21', stars: 5,
+          desc: { pt: 'Scripts auxiliares para extração rápida de formantes e contornos de F0 a partir de arquivos TextGrid.', fr: 'Scripts utilitaires pour l’extraction de formants et de contours de F0 à partir de TextGrid.', en: 'Helper scripts for extracting formants and F0 contours from Praat TextGrid files.' },
+          readme: { pt: '<p>Conjunto de scripts curtos para organizar medições acústicas em fonética e prosódia.</p><pre>python extract_f0.py --input session01.TextGrid</pre>', fr: '<p>Scripts courts pour organiser les mesures acoustiques en phonétique et prosodie.</p><pre>python extract_f0.py --input session01.TextGrid</pre>', en: '<p>Short scripts to streamline acoustic measurements in phonetics and prosody.</p><pre>python extract_f0.py --input session01.TextGrid</pre>' } },
+        { name: 'cartesian-chomsky-tex', language: 'TeX', updated: '2026-03-06', stars: 14,
+          desc: { pt: 'Template LaTeX e bibliografia comentada da dissertação As fontes cartesianas de Noam Chomsky.', fr: 'Modèle LaTeX et bibliographie commentée du mémoire sur les sources cartésiennes de Noam Chomsky.', en: 'LaTeX template and annotated bibliography for the MA thesis The Cartesian Sources of Noam Chomsky.' },
+          readme: { pt: '<p>Estrutura modular em LaTeX com referências em BibLaTeX para dissertações e artigos.</p><pre>latexmk -pdf main.tex</pre>', fr: '<p>Structure modulaire LaTeX avec BibLaTeX pour mémoires et articles.</p><pre>latexmk -pdf main.tex</pre>', en: '<p>Modular LaTeX setup with BibLaTeX for theses and papers.</p><pre>latexmk -pdf main.tex</pre>' } }
+      ];
+
+      var currentLang = 'pt';
+      var activeRepos = simulatedRepos.slice();
+      var isLiveGitHub = false;
+
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        var btns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === lang);
+        var els = document.querySelectorAll('[data-i18n]');
+        for (var j = 0; j < els.length; j++) {
+          var k = els[j].getAttribute('data-i18n');
+          if (i18n[lang] && i18n[lang][k] !== undefined) els[j].textContent = i18n[lang][k];
+        }
+        renderRepos();
+      }
+
+      function renderRepos() {
+        var c = document.getElementById('repos-container');
+        var h = '';
+        for (var i = 0; i < activeRepos.length; i++) {
+          var r = activeRepos[i];
+          var d = (typeof r.desc === 'object') ? r.desc[currentLang] : (r.desc || '');
+          h += '<div class="index-row clickable" data-repo-idx="' + i + '"><div class="index-date">' + r.updated + '</div><div><div class="index-title mono" style="font-size:14.5px;">' + r.name + '</div><span class="index-sub">' + d + '</span></div><div class="index-meta">' + (r.language || 'Code') + ' · ★ ' + r.stars + '</div></div>';
+        }
+        c.innerHTML = h;
+        var rows = c.querySelectorAll('[data-repo-idx]');
+        for (var j = 0; j < rows.length; j++) rows[j].addEventListener('click', function () { openRepo(parseInt(this.getAttribute('data-repo-idx'), 10)); });
+      }
+
+      function openRepo(idx) {
+        var r = activeRepos[idx];
+        if (!r) return;
+        document.getElementById('codigo-list-view').style.display = 'none';
+        document.getElementById('codigo-reader-view').style.display = 'block';
+        document.getElementById('repo-lang').textContent = r.language || 'Code';
+        document.getElementById('repo-name').textContent = r.name;
+        document.getElementById('repo-updated').textContent = 'UPDATED: ' + r.updated;
+        document.getElementById('repo-stars').textContent = 'STARS: ' + r.stars;
+        document.getElementById('repo-link-wrap').innerHTML = r.url ? '<a class="doi-link" style="margin-top:0;" href="' + r.url + '" target="_blank" rel="noopener">GitHub ↗</a>' : (isLiveGitHub ? '' : 'DEMO');
+        document.getElementById('repo-readme').innerHTML = (typeof r.readme === 'object') ? r.readme[currentLang] : (r.readme || '');
+      }
+
+      function loadLiveGitHub() {
+        var u = (document.getElementById('gh-username').value || '').trim();
+        var st = document.getElementById('gh-status');
+        if (!u) { activeRepos = simulatedRepos.slice(); isLiveGitHub = false; st.textContent = i18n[currentLang].code_status_sim; renderRepos(); return; }
+        st.textContent = 'Carregando ' + u + '...';
+        fetch('https://api.github.com/users/' + encodeURIComponent(u) + '/repos?sort=updated&per_page=12')
+          .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+          .then(function (data) {
+            if (!Array.isArray(data) || !data.length) throw new Error();
+            activeRepos = data.map(function (repo) { return { name: repo.name, language: repo.language || 'Text', updated: (repo.updated_at || '').slice(0, 10), stars: repo.stargazers_count || 0, url: repo.html_url, desc: repo.description || '—', readme: '<p>' + (repo.description || 'Sem descrição.') + '</p><p><a class="doi-link" href="' + repo.html_url + '" target="_blank" rel="noopener">Abrir no GitHub ↗</a></p>' }; });
+            isLiveGitHub = true; st.textContent = 'GitHub API · @' + u + ' (' + activeRepos.length + ')'; renderRepos();
+          })
+          .catch(function () { isLiveGitHub = false; activeRepos = simulatedRepos.slice(); st.textContent = 'Não encontrado — usando simulação'; renderRepos(); });
+      }
+
+      var lb = document.querySelectorAll('.lang-btn');
+      for (var i = 0; i < lb.length; i++) lb[i].addEventListener('click', function () { applyLang(this.getAttribute('data-lang')); });
+      document.getElementById('back-to-repos').addEventListener('click', function () { document.getElementById('codigo-reader-view').style.display = 'none'; document.getElementById('codigo-list-view').style.display = 'block'; });
+      document.getElementById('gh-load-btn').addEventListener('click', loadLiveGitHub);
+      document.getElementById('gh-demo-btn').addEventListener('click', function () { document.getElementById('gh-username').value = ''; isLiveGitHub = false; activeRepos = simulatedRepos.slice(); document.getElementById('gh-status').textContent = i18n[currentLang].code_status_sim; renderRepos(); });
+      var rRows = document.querySelectorAll('#repos-container [data-repo-idx]');
+      for (var m = 0; m < rRows.length; m++) rRows[m].addEventListener('click', function () { openRepo(parseInt(this.getAttribute('data-repo-idx'), 10)); });
+    })();
+  </script>
+</body>
+</html>
