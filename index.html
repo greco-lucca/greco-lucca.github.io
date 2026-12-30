@@ -150,6 +150,23 @@
     .section-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
     .sub-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-top: 48px; display: flex; justify-content: space-between; align-items: center; }
     .sub-heading:first-of-type { margin-top: 32px; }
+    details.talks-archive { margin-top: 48px; }
+    details.talks-archive > summary.sub-heading {
+      list-style: none;
+      margin-top: 0;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    details.talks-archive > summary.sub-heading::-webkit-details-marker { display: none; }
+    details.talks-archive > summary.sub-heading:hover { color: var(--ink); }
+    details.talks-archive[open] > summary.sub-heading { color: var(--accent); border-bottom-color: var(--accent); }
+    details.talks-archive > summary .talks-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    details.talks-archive[open] > summary .talks-toggle::before { content: '−'; color: var(--accent); }
 
     /* Compact Hero Split so Perfil fits comfortably in 100vh without scrolling */
     .hero-split {
@@ -643,14 +660,21 @@
           </div>
         </div>
 
-        <div class="sub-heading"><span data-i18n="res_talks_h">Selected refereed conference presentations</span><span>05</span></div>
-        <div class="index-list">
-          <div class="index-row"><div class="index-date">2027-06</div><div><div class="index-title">Emergent Description and the Search for Common Ground in Music Aesthetics</div><span class="index-sub">1st Max Planck Institute for Empirical Aesthetics Conference.</span></div><div class="index-meta">24–26 Jun 2027</div></div>
-          <div class="index-row"><div class="index-date">2025-12</div><div><div class="index-title">The Status of Signs in Cartesian Philosophy</div><span class="index-sub">IV Conference of the Center for Cartesian Studies, Federal University of Uberlândia.</span></div><div class="index-meta" data-i18n="loc_uberlandia">Uberlândia, Brazil</div></div>
-          <div class="index-row"><div class="index-date">2025-11</div><div><div class="index-title">Abstraction as Methodology: Chomsky and the Theoretical Limits of Embodied Cognition</div><span class="index-sub">Meeting with the International Federation of Philosophical Societies.</span></div><div class="index-meta">FISP</div></div>
-          <div class="index-row"><div class="index-date">2025-10</div><div><div class="index-title">Affect Theory and the Expansion of Chomsky's Methodological Naturalism</div><span class="index-sub">III Annual Web Conference of the International Society for the Philosophy of the Sciences of the Mind.</span></div><div class="index-meta">ISPSM</div></div>
-          <div class="index-row"><div class="index-date">2024-10</div><div><div class="index-title">Substantial Union and Knowledge through Signs in Descartes</div><span class="index-sub">XX Meeting of the National Association of Graduate Studies in Philosophy.</span></div><div class="index-meta">ANPOF</div></div>
-        </div>
+        <details class="talks-archive">
+          <summary class="sub-heading">
+            <span data-i18n="res_talks_h">Refereed conference presentations</span>
+            <span class="talks-meta"><span>07</span><span class="talks-toggle" aria-hidden="true"></span></span>
+          </summary>
+          <div class="index-list">
+            <div class="index-row"><div class="index-date">2027-07</div><div><div class="index-title">Emergent Description and the Search for Common Ground in Music Aesthetics</div><span class="index-sub">1st Max Planck Institute for Empirical Aesthetics Conference.</span></div><div class="index-meta">MPIEA</div></div>
+            <div class="index-row"><div class="index-date">2025-12-16</div><div><div class="index-title">The Status of Signs in Cartesian Philosophy</div><span class="index-sub">IV Conference of the Center for Cartesian Studies, Federal University of Uberlândia.</span></div><div class="index-meta">NEC-UFU</div></div>
+            <div class="index-row"><div class="index-date">2025-11-25</div><div><div class="index-title">Abstraction as Methodology: Chomsky and the Theoretical Limits of Embodied Cognition</div><span class="index-sub">Meeting with the International Federation of Philosophical Societies.</span></div><div class="index-meta">FISP</div></div>
+            <div class="index-row"><div class="index-date">2025-10-24</div><div><div class="index-title">Affect Theory and the Expansion of Chomsky's Methodological Naturalism</div><span class="index-sub">III Annual Web Conference of the International Society for the Philosophy of the Sciences of the Mind.</span></div><div class="index-meta">ISPSM</div></div>
+            <div class="index-row"><div class="index-date">2025-09-04</div><div><div class="index-title">Explanatory Affect Theory: Heuristics of a Lakatosian Program</div><span class="index-sub">III Meeting of the Graduate Program in Philosophy, University of Brasília.</span></div><div class="index-meta">UnB</div></div>
+            <div class="index-row"><div class="index-date">2024-12-04</div><div><div class="index-title">The Cartesian Sources of Noam Chomsky</div><span class="index-sub">IX Philosophy Week of the Graduate Program in Philosophy, Federal University of Pernambuco.</span></div><div class="index-meta">UFPE</div></div>
+            <div class="index-row"><div class="index-date">2024-10-10</div><div><div class="index-title">Substantial Union and Knowledge through Signs in Descartes</div><span class="index-sub">XX Meeting of the National Association of Graduate Studies in Philosophy.</span></div><div class="index-meta">ANPOF</div></div>
+          </div>
+        </details>
 
         <div class="sub-heading"><span data-i18n="res_edu_h">Formação acadêmica</span></div>
         <div class="index-list">
@@ -909,7 +933,7 @@
           re_4_t: 'Bolsista de pesquisa (Mestrado) — Programa de Pós-Graduação em Filosofia, Universidade de Brasília',
           re_4_d: 'Bolsa institucional por mérito para dedicação exclusiva à pesquisa de mestrado em linguística moderna inicial e filosofia da mente.',
           res_pubs_h: 'Publicações em periódicos e anais', pub_journal: 'Artigo', pub_chapter: 'Capítulo / Anais',
-          res_talks_h: 'Comunicações selecionadas em eventos', res_edu_h: 'Formação acadêmica',
+          res_talks_h: 'Comunicações com revisão por pares', res_edu_h: 'Formação acadêmica',
           edu_1_t: 'Universidade Paris Cité, UFR Linguistique',
           edu_1: 'Licenciatura em Linguística (percurso Teórico, Experimental e Computacional).',
           edu_2_t: 'Universidade de Brasília, Instituto de Ciências Humanas',
@@ -965,7 +989,7 @@
           re_4_t: 'Boursier de recherche (Master) — Programme de Master en Philosophie, Université de Brasília',
           re_4_d: 'Bourse institutionnelle au mérite finançant la recherche de Master à temps plein sur la linguistique moderne et la philosophie de l’esprit.',
           res_pubs_h: 'Publications et actes', pub_journal: 'Article', pub_chapter: 'Chapitre / Actes',
-          res_talks_h: 'Communications sélectionnées', res_edu_h: 'Formation académique',
+          res_talks_h: 'Communications avec comité de lecture', res_edu_h: 'Formation académique',
           edu_1_t: 'Université Paris Cité, UFR Linguistique',
           edu_1: 'Licence en Linguistique (parcours Théorique, Expérimental et Informatique).',
           edu_2_t: 'Université de Brasília, Institut des Sciences Humaines',
@@ -1021,7 +1045,7 @@
           re_4_t: 'Graduate Research Fellow — Graduate Program in Philosophy, University of Brasília',
           re_4_d: 'Merit-based institutional fellowship funding full-time MA research on early modern linguistics and philosophy of mind.',
           res_pubs_h: 'Journal publications & refereed conference proceedings', pub_journal: 'Article', pub_chapter: 'Chapter / Proceedings',
-          res_talks_h: 'Selected refereed conference presentations', res_edu_h: 'Education & degrees',
+          res_talks_h: 'Refereed conference presentations', res_edu_h: 'Education & degrees',
           edu_1_t: 'University Paris Cité, Linguistics Training and Research Unit',
           edu_1: 'BSc in Linguistics, Theoretical, Experimental and Computational Linguistics Track.',
           edu_2_t: 'University of Brasília, Institute of Humanities',
