@@ -220,6 +220,44 @@
     .index-row { display: grid; grid-template-columns: 96px 1fr 180px; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: background 0.12s ease, padding-left 0.12s ease; }
     .index-row.clickable { cursor: pointer; }
     .index-row.clickable:hover { background: var(--accent-soft); padding-left: 10px; }
+    details.interest-item { border-bottom: 1px solid var(--line); }
+    details.interest-item > summary {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 96px 1fr 24px;
+      gap: 20px;
+      padding: 16px 0;
+      align-items: baseline;
+      cursor: pointer;
+      transition: background 0.12s ease, padding-left 0.12s ease;
+    }
+    details.interest-item > summary::-webkit-details-marker { display: none; }
+    details.interest-item > summary:hover { background: var(--accent-soft); padding-left: 10px; }
+    details.interest-item > summary .interest-toggle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+      user-select: none;
+    }
+    details.interest-item[open] > summary .interest-toggle::before { content: '−'; color: var(--accent); }
+    details.interest-item:not([open]) > summary .interest-toggle::before { content: '+'; }
+    details.interest-item[open] > summary .index-title { color: var(--accent); }
+    .interest-sublist {
+      list-style: none;
+      padding: 0 0 18px 116px;
+      margin: 0;
+    }
+    .interest-sublist li {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 4px 0;
+      line-height: 1.5;
+    }
+    @media (max-width: 860px) {
+      details.interest-item > summary { grid-template-columns: 44px 1fr 20px; gap: 12px; }
+      .interest-sublist { padding: 0 0 16px 56px; }
+    }
     .index-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
     .index-title { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
     .index-sub { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; line-height: 1.5; }
@@ -492,10 +530,53 @@
 
         <div class="sub-heading"><span data-i18n="res_int_h">Interesses de pesquisa</span></div>
         <div class="index-list">
-          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">01</div><div class="index-title" data-i18n="int_1">Cognição musical e improvisação não idiomática</div></div>
-          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">02</div><div class="index-title" data-i18n="int_2">Linguística formal e cognitiva</div></div>
-          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">03</div><div class="index-title" data-i18n="int_3">Epistemologia das ciências cognitivas</div></div>
-          <div class="index-row" style="grid-template-columns: 96px 1fr;"><div class="index-date">04</div><div class="index-title" data-i18n="int_4">Filosofia do século XVII</div></div>
+          <details class="interest-item">
+            <summary>
+              <span class="index-date">01</span>
+              <span class="index-title" data-i18n="int_1">Music cognition</span>
+              <span class="interest-toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="interest-sublist">
+              <li data-i18n="int_1_a">Architectonics for a science of music cognition</li>
+              <li data-i18n="int_1_b">Nature and acquisition of the musical faculty</li>
+              <li data-i18n="int_1_c">Non-idiomatic improvisation as an empirical object</li>
+            </ul>
+          </details>
+          <details class="interest-item">
+            <summary>
+              <span class="index-date">02</span>
+              <span class="index-title" data-i18n="int_2">Formal and cognitive linguistics</span>
+              <span class="interest-toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="interest-sublist">
+              <li data-i18n="int_2_a">Acoustic phonetics</li>
+              <li data-i18n="int_2_b">Contrastive syntax and semantics of Romance languages</li>
+              <li data-i18n="int_2_c">Experimental phonology</li>
+            </ul>
+          </details>
+          <details class="interest-item">
+            <summary>
+              <span class="index-date">03</span>
+              <span class="index-title" data-i18n="int_3">Epistemologies of cognitive sciences</span>
+              <span class="interest-toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="interest-sublist">
+              <li data-i18n="int_3_a">Empiricization of cognitive psychology</li>
+              <li data-i18n="int_3_b">Foundations and heuristics of generative linguistics</li>
+            </ul>
+          </details>
+          <details class="interest-item">
+            <summary>
+              <span class="index-date">04</span>
+              <span class="index-title" data-i18n="int_4">Seventeenth-century philosophy</span>
+              <span class="interest-toggle" aria-hidden="true"></span>
+            </summary>
+            <ul class="interest-sublist">
+              <li data-i18n="int_4_a">René Descartes</li>
+              <li data-i18n="int_4_b">Antoine Arnauld</li>
+              <li data-i18n="int_4_c">Baruch Spinoza</li>
+            </ul>
+          </details>
         </div>
 
         <div class="sub-heading"><span data-i18n="res_exp_h">Experiência de pesquisa</span><span>04</span></div>
@@ -820,7 +901,7 @@
           ph_title: 'Retrato Profissional', ph_desc: 'Espaço reservado para fotografia (4:5).', photo_cap: 'Foto: [Crédito do fotógrafo]',
           loc_paris: 'Paris, França', loc_brasilia: 'Brasília, Brasil', loc_sp: 'São Paulo, Brasil', loc_nijmegen: 'Nijmegen, Países Baixos', loc_uberlandia: 'Uberlândia, Brasil',
           res_label: 'Arquivo acadêmico', res_heading: 'Pesquisa, publicações e formação', res_int_h: 'Interesses de pesquisa',
-          int_1: 'Cognição musical e improvisação não idiomática', int_2: 'Linguística formal e cognitiva', int_3: 'Epistemologia das ciências cognitivas', int_4: 'Filosofia do século XVII',
+          int_1: 'Cognição musical', int_1_a: 'Arquitetônica para uma ciência da cognição musical', int_1_b: 'Improvisação não idiomática como objeto empírico', int_1_c: 'Natureza e aquisição da faculdade musical', int_2: 'Linguística formal e cognitiva', int_2_a: 'Fonética acústica', int_2_b: 'Fonologia experimental', int_2_c: 'Sintaxe e semântica contrastivas de línguas românicas', int_3: 'Epistemologias das ciências cognitivas', int_3_a: 'Empirização da psicologia cognitiva', int_3_b: 'Fundamentos e heurística da linguística gerativa', int_4: 'Filosofia do século XVII', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Experiência de pesquisa',
           re_1_t: 'Estagiário de pesquisa (futuro) — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Orient. Birgit Knudsen & Antje Meyer. Codificação fonológica e métodos comportamentais; replicação de Meyer (1990) sobre planejamento da fala sob linhas de base contemporâneas de resposta visual.',
@@ -876,7 +957,7 @@
           ph_title: 'Portrait Professionnel', ph_desc: 'Espace réservé pour une photographie (4:5).', photo_cap: 'Photo : [Crédit photographe]',
           loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brésil', loc_sp: 'São Paulo, Brésil', loc_nijmegen: 'Nimègue, Pays-Bas', loc_uberlandia: 'Uberlândia, Brésil',
           res_label: 'Archive académique', res_heading: 'Recherche, publications et formation', res_int_h: 'Intérêts de recherche',
-          int_1: 'Cognition musicale et improvisation non idiomatique', int_2: 'Linguistique formelle et cognitive', int_3: 'Épistémologie des sciences cognitives', int_4: 'Philosophie du XVIIe siècle',
+          int_1: 'Cognition musicale', int_1_a: 'Architectonique pour une science de la cognition musicale', int_1_b: 'L’improvisation non idiomatique comme objet empirique', int_1_c: 'Nature et acquisition de la faculté musicale', int_2: 'Linguistique formelle et cognitive', int_2_a: 'Phonétique acoustique', int_2_b: 'Phonologie expérimentale', int_2_c: 'Syntaxe et sémantique contrastives des langues romanes', int_3: 'Épistémologies des sciences cognitives', int_3_a: 'Empirisation de la psychologie cognitive', int_3_b: 'Fondements et heuristique de la linguistique générative', int_4: 'Philosophie du XVIIe siècle', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Expérience de recherche',
           re_1_t: 'Stagiaire de recherche (à venir) — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Dir. Birgit Knudsen & Antje Meyer. Encodage phonologique et méthodes comportementales ; réplication de Meyer (1990) sur la planification de la parole.',
@@ -932,7 +1013,7 @@
           ph_title: 'Professional Portrait', ph_desc: 'Reserved space for a photograph (4:5).', photo_cap: 'Photo: [Photographer credit]',
           loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brazil', loc_sp: 'São Paulo, Brazil', loc_nijmegen: 'Nijmegen, Netherlands', loc_uberlandia: 'Uberlândia, Brazil',
           res_label: 'Academic archive', res_heading: 'Research, publications, and education', res_int_h: 'Research interests',
-          int_1: 'Music cognition and non-idiomatic improvisation', int_2: 'Formal and cognitive linguistics', int_3: 'Epistemology of cognitive science', int_4: 'Seventeenth-century philosophy',
+          int_1: 'Music cognition', int_1_a: 'Architectonics for a science of music cognition', int_1_b: 'Nature and acquisition of the musical faculty', int_1_c: 'Non-idiomatic improvisation as an empirical object', int_2: 'Formal and cognitive linguistics', int_2_a: 'Acoustic phonetics', int_2_b: 'Contrastive syntax and semantics of Romance languages', int_2_c: 'Experimental phonology', int_3: 'Epistemologies of cognitive sciences', int_3_a: 'Empiricization of cognitive psychology', int_3_b: 'Foundations and heuristics of generative linguistics', int_4: 'Seventeenth-century philosophy', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Research experience',
           re_1_t: 'Incoming Research Intern — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Adv. Birgit Knudsen & Antje Meyer. Phonological encoding and behavioral methods; replication of Meyer (1990) on speech planning under contemporary visual-response baselines.',
