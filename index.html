@@ -161,11 +161,18 @@
     details.talks-archive > summary.sub-heading::-webkit-details-marker { display: none; }
     details.talks-archive > summary.sub-heading:hover { color: var(--ink); }
     details.talks-archive[open] > summary.sub-heading { color: var(--accent); border-bottom-color: var(--accent); }
-    details.talks-archive > summary .talks-meta {
+    details.talks-archive > summary .talks-label-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
+    details.talks-archive > summary .talks-toggle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--muted);
+    }
+    details.talks-archive > summary .talks-toggle::before { content: '+'; }
     details.talks-archive[open] > summary .talks-toggle::before { content: '−'; color: var(--accent); }
 
     /* Compact Hero Split so Perfil fits comfortably in 100vh without scrolling */
@@ -250,15 +257,20 @@
     }
     details.interest-item > summary::-webkit-details-marker { display: none; }
     details.interest-item > summary:hover { background: var(--accent-soft); padding-left: 10px; }
-    details.interest-item > summary .index-title { grid-column: 2; }
+    details.interest-item > summary .index-title {
+      grid-column: 2;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
     details.interest-item > summary .interest-toggle {
-      grid-column: 3;
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
+      line-height: 1;
       color: var(--muted);
-      text-align: right;
       user-select: none;
     }
+    details.interest-item > summary .interest-toggle::before { content: '+'; }
     details.interest-item[open] > summary .interest-toggle::before { content: '−'; color: var(--accent); }
     details.interest-item[open] > summary .index-title { color: var(--accent); }
     .interest-sublist {
@@ -550,8 +562,7 @@
         <div class="index-list">
           <details class="interest-item">
             <summary>
-              <span class="index-title" data-i18n="int_1">Music cognition</span>
-              <span class="interest-toggle" aria-hidden="true"></span>
+              <span class="index-title"><span data-i18n="int_1">Music cognition</span><span class="interest-toggle" aria-hidden="true"></span></span>
             </summary>
             <ul class="interest-sublist">
               <li data-i18n="int_1_a">Architectonics for a science of music cognition</li>
@@ -561,8 +572,7 @@
           </details>
           <details class="interest-item">
             <summary>
-              <span class="index-title" data-i18n="int_2">Formal and cognitive linguistics</span>
-              <span class="interest-toggle" aria-hidden="true"></span>
+              <span class="index-title"><span data-i18n="int_2">Formal and cognitive linguistics</span><span class="interest-toggle" aria-hidden="true"></span></span>
             </summary>
             <ul class="interest-sublist">
               <li data-i18n="int_2_a">Acoustic phonetics</li>
@@ -572,8 +582,7 @@
           </details>
           <details class="interest-item">
             <summary>
-              <span class="index-title" data-i18n="int_3">Epistemology of cognitive sciences</span>
-              <span class="interest-toggle" aria-hidden="true"></span>
+              <span class="index-title"><span data-i18n="int_3">Epistemology of cognitive sciences</span><span class="interest-toggle" aria-hidden="true"></span></span>
             </summary>
             <ul class="interest-sublist">
               <li data-i18n="int_3_a">Empiricization of cognitive psychology</li>
@@ -582,8 +591,7 @@
           </details>
           <details class="interest-item">
             <summary>
-              <span class="index-title" data-i18n="int_4">Seventeenth-century philosophy</span>
-              <span class="interest-toggle" aria-hidden="true"></span>
+              <span class="index-title"><span data-i18n="int_4">Seventeenth-century philosophy</span><span class="interest-toggle" aria-hidden="true"></span></span>
             </summary>
             <ul class="interest-sublist">
               <li data-i18n="int_4_a">René Descartes</li>
@@ -662,8 +670,8 @@
 
         <details class="talks-archive">
           <summary class="sub-heading">
-            <span data-i18n="res_talks_h">Refereed conference presentations</span>
-            <span class="talks-meta"><span>07</span><span class="talks-toggle" aria-hidden="true"></span></span>
+            <span class="talks-label-wrap"><span data-i18n="res_talks_h">Refereed conference presentations</span><span class="talks-toggle" aria-hidden="true"></span></span>
+            <span>07</span>
           </summary>
           <div class="index-list">
             <div class="index-row"><div class="index-date">2027-07</div><div><div class="index-title">Emergent Description and the Search for Common Ground in Music Aesthetics</div><span class="index-sub">1st Max Planck Institute for Empirical Aesthetics Conference.</span></div><div class="index-meta">MPIEA</div></div>
