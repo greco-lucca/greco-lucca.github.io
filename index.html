@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lucca Gadelha Greco</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,6 26,16 16,26 6,16' fill='none' stroke='%230047AB' stroke-width='2'/><polygon points='16,11.5 20.5,16 16,20.5 11.5,16' fill='%230047AB'/></svg>">  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><polygon points='16,6 26,16 16,26 6,16' fill='none' stroke='%230047AB' stroke-width='2'/><polygon points='16,11.5 20.5,16 16,20.5 11.5,16' fill='%230047AB'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -147,6 +148,11 @@
 
     .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px; }
     .section-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+    .heading-muted { color: var(--muted); font-weight: 400; }
+    .page-jump { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 0; margin: 20px 0 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .page-jump a { color: var(--muted); transition: color 0.15s ease; }
+    .page-jump a:hover { color: var(--accent); }
+    .sub-heading[id], details.talks-archive[id] { scroll-margin-top: 84px; }
     .sub-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-top: 48px; display: flex; justify-content: space-between; align-items: center; }
     .sub-heading:first-of-type { margin-top: 32px; }
     details.talks-archive { margin-top: 48px; }
@@ -492,12 +498,12 @@
       </label>
 
       <nav aria-label="Navegação principal">
-        <label class="nav-label" for="tab-perfil" data-i18n="nav_perfil">Perfil</label>
-        <label class="nav-label" for="tab-pesquisa" data-i18n="nav_pesquisa">Pesquisa</label>
-        <label class="nav-label" for="tab-arte" data-i18n="nav_arte">Arte</label>
-        <label class="nav-label" for="tab-codigo" data-i18n="nav_codigo">Código</label>
+        <label class="nav-label" for="tab-perfil" data-i18n="nav_perfil">Profile</label>
+        <label class="nav-label" for="tab-pesquisa" data-i18n="nav_pesquisa">Research</label>
+        <label class="nav-label" for="tab-arte" data-i18n="nav_arte">Art</label>
+        <label class="nav-label" for="tab-codigo" data-i18n="nav_codigo">Code</label>
         <a class="nav-label nav-ext" href="https://greco-lucca.github.io/communis-notitia" target="_blank" rel="noopener">Blog ↗</a>
-        <label class="nav-label" for="tab-contato" data-i18n="nav_contato">Contato</label>
+        <label class="nav-label" for="tab-contato" data-i18n="nav_contato">Contact</label>
       </nav>
 
       <div class="lang-switch" aria-label="Language">
@@ -514,26 +520,26 @@
             <div class="section-label" data-i18n="hero_label">Profile</div>
             <h1 class="hero-name">Lucca Gadelha Greco</h1>
             <p class="hero-role" data-i18n="hero_role">
-              Pesquisador na interseção entre filosofia das ciências cognitivas, linguística e cognição musical. Tereminista voltado à improvisação não-idiomática e à música eletrônica.
+              Researcher working at the intersection of philosophy of cognitive sciences, linguistics, and music cognition. Thereminist focused on non-idiomatic improvisation and experimental electronic music.
             </p>
             <p class="hero-bio" data-i18n="hero_bio">
-              Atualmente curso o mestrado transdisciplinar LOGOS (habilitação em Linguística) na Université Paris Cité, que reúne linguística, filosofia, lógica matemática e fundamentos da ciência da computação. Sou mestre em Filosofia pela Universidade de Brasília e membro do grupo de pesquisa Mente em Ação (CNPq/UnB).
+              Currently pursuing the transdisciplinary MSc LOGOS (Linguistics track) at Université Paris Cité, uniting linguistics, philosophy, mathematical logic, and theoretical computer science. I hold an MA in Philosophy from the University of Brasília and am a member of the Mente em Ação research group (CNPq/UnB).
             </p>
             <div class="meta-grid">
               <div class="meta-cell">
-                <div class="meta-k" data-i18n="meta_affil_k">Afiliação atual</div>
+                <div class="meta-k" data-i18n="meta_affil_k">Current affiliation</div>
                 <div class="meta-v" data-i18n="meta_affil_v">Université Paris Cité · 2027–2029</div>
               </div>
               <div class="meta-cell">
-                <div class="meta-k" data-i18n="meta_group_k">Grupo de pesquisa</div>
+                <div class="meta-k" data-i18n="meta_group_k">Research group</div>
                 <div class="meta-v" data-i18n="meta_group_v">Mente em Ação · 2024–present</div>
               </div>
               <div class="meta-cell">
-                <div class="meta-k" data-i18n="meta_deg_k">Formação</div>
-                <div class="meta-v" data-i18n="meta_deg_v">Bach. em Linguística Teórica, Experimental e Computacional (2027) · Mestrado em Filosofia (2026) · Lic. em Letras Francês (2023)</div>
+                <div class="meta-k" data-i18n="meta_deg_k">Education</div>
+                <div class="meta-v" data-i18n="meta_deg_v">BSc in Theoretical, Experimental and Computational Linguistics (2027) · MA in Philosophy (2026) · BA in French Language and Literature (2023)</div>
               </div>
               <div class="meta-cell">
-                <div class="meta-k" data-i18n="meta_contact_k">Contato</div>
+                <div class="meta-k" data-i18n="meta_contact_k">Contact</div>
                 <div class="meta-v mono" style="font-size:12px;">lucca.gadelha-greco@etu.u-paris.fr</div>
               </div>
             </div>
@@ -541,23 +547,31 @@
           <div class="photo-col">
             <div class="photo-frame">
               <div class="photo-placeholder">
-                <div class="ph-title" data-i18n="ph_title">Retrato Profissional</div>
-                <div class="ph-desc" data-i18n="ph_desc">Espaço reservado para fotografia (4:5).</div>
+                <div class="ph-title" data-i18n="ph_title">Professional Portrait</div>
+                <div class="ph-desc" data-i18n="ph_desc">Reserved space for a photograph (4:5).</div>
               </div>
               <img src="retrato.jpg" alt="Lucca Gadelha Greco" />
             </div>
             <div class="photo-caption">
-              <span data-i18n="photo_cap">Foto: [Crédito do fotógrafo]</span>
+              <span data-i18n="photo_cap">Photo: [Photographer credit]</span>
             </div>
           </div>
         </div>
       </section>
 
       <section id="view-pesquisa" class="view">
-        <div class="section-label" data-i18n="res_label">Trajetória acadêmica</div>
-        <h2 class="section-heading" data-i18n="res_heading">Pesquisa e formação</h2>
+        <div class="section-label" data-i18n="res_label">Academic record</div>
+        <h2 class="section-heading" data-i18n="res_heading">Research <span class="heading-muted">&amp; education</span></h2>
+        <nav class="page-jump" aria-label="Research sections">
+          <a href="#sec-interesses" data-i18n="jump_res_1">01 Interests</a>
+          <a href="#sec-exp" data-i18n="jump_res_2">02 Experience</a>
+          <a href="#sec-pubs" data-i18n="jump_res_3">03 Publications</a>
+          <a href="#sec-talks" data-i18n="jump_res_4">04 Talks</a>
+          <a href="#sec-edu" data-i18n="jump_res_5">05 Education</a>
+          <a href="#sec-teach" data-i18n="jump_res_6">06 Teaching</a>
+        </nav>
 
-        <div class="sub-heading"><span data-i18n="res_int_h">Interesses de pesquisa</span></div>
+        <div class="sub-heading" id="sec-interesses"><span data-i18n="res_int_h">Research interests</span></div>
         <div class="index-list">
           <details class="interest-item">
             <summary>
@@ -600,7 +614,7 @@
           </details>
         </div>
 
-        <div class="sub-heading"><span data-i18n="res_exp_h">Experiência de pesquisa</span><span>04</span></div>
+        <div class="sub-heading" id="sec-exp"><span data-i18n="res_exp_h">Research experience</span><span>04</span></div>
         <div class="index-list">
           <div class="index-row">
             <div class="index-date">2027-06–07</div>
@@ -636,7 +650,7 @@
           </div>
         </div>
 
-        <div class="sub-heading"><span data-i18n="res_pubs_h">Publicações em periódicos e anais</span><span>03</span></div>
+        <div class="sub-heading" id="sec-pubs"><span data-i18n="res_pubs_h">Journal publications &amp; refereed conference proceedings</span><span>03</span></div>
         <div class="index-list">
           <div class="index-row">
             <div class="index-date">2026</div>
@@ -645,7 +659,7 @@
               <span class="index-sub">Revista de Filosofia Moderna e Contemporânea, v. 14, n. 1.</span>
               <a class="doi-link" href="https://doi.org/10.26512/2317-9570.2026.v14.n01.e60685" target="_blank" rel="noopener">DOI: 10.26512/2317-9570.2026.v14.n01.e60685 ↗</a>
             </div>
-            <div class="index-meta" data-i18n="pub_journal">Artigo</div>
+            <div class="index-meta" data-i18n="pub_journal">Article</div>
           </div>
           <div class="index-row">
             <div class="index-date">2026</div>
@@ -654,7 +668,7 @@
               <span class="index-sub">In: BATTISTI, César A. (Org.), Leituras Cartesianas. Coleção XX Encontro da ANPOF.</span>
               <a class="doi-link" href="https://doi.org/10.58942/eqs.230" target="_blank" rel="noopener">DOI: 10.58942/eqs.230 ↗</a>
             </div>
-            <div class="index-meta" data-i18n="pub_chapter">Capítulo / Anais</div>
+            <div class="index-meta" data-i18n="pub_chapter">Chapter / Proceedings</div>
           </div>
           <div class="index-row">
             <div class="index-date">2025</div>
@@ -663,27 +677,27 @@
               <span class="index-sub">Controvérsia, v. 21, n. 3.</span>
               <a class="doi-link" href="https://doi.org/10.4013/con.2025.213.11" target="_blank" rel="noopener">DOI: 10.4013/con.2025.213.11 ↗</a>
             </div>
-            <div class="index-meta" data-i18n="pub_journal">Artigo</div>
+            <div class="index-meta" data-i18n="pub_journal">Article</div>
           </div>
         </div>
 
-        <details class="talks-archive">
+        <details class="talks-archive" id="sec-talks">
           <summary class="sub-heading">
             <span class="talks-label-wrap"><span data-i18n="res_talks_h">Refereed conference presentations</span><span class="talks-toggle" aria-hidden="true"></span></span>
             <span>07</span>
           </summary>
-            <div class="index-list">
+          <div class="index-list">
             <div class="index-row"><div class="index-date">2027-07</div><div><div class="index-title" data-i18n="talk_1_t">Emergent Description and the Search for Common Ground in Music Aesthetics</div><span class="index-sub" data-i18n="talk_1_s">1st Max Planck Institute for Empirical Aesthetics Conference.</span></div><div class="index-meta">MPIEA</div></div>
             <div class="index-row"><div class="index-date">2025-12-16</div><div><div class="index-title" data-i18n="talk_2_t">The Status of Signs in Cartesian Philosophy</div><span class="index-sub" data-i18n="talk_2_s">IV Conference of the Center for Cartesian Studies, Federal University of Uberlândia.</span></div><div class="index-meta">NEC-UFU</div></div>
             <div class="index-row"><div class="index-date">2025-11-25</div><div><div class="index-title" data-i18n="talk_3_t">Abstraction as Methodology: Chomsky and the Theoretical Limits of Embodied Cognition</div><span class="index-sub" data-i18n="talk_3_s">Meeting with the International Federation of Philosophical Societies.</span></div><div class="index-meta">FISP</div></div>
-            <div class="index-row"><div class="index-date">2025-10-24</div><div><div class="index-title" data-i18n="talk_4_t">Affect Theory and the Expansion of Chomsky's Methodological Naturalism</div><span class="index-sub" data-i18n="talk_4_s">III Annual Web Conference of the International Society for the Philosophy of the Sciences of the Mind.</span></div><div class="index-meta">ISPSM</div></div>
+            <div class="index-row"><div class="index-date">2025-10-24</div><div><div class="index-title" data-i18n="talk_4_t">Affect Theory and the Expansion of Chomsky’s Methodological Naturalism</div><span class="index-sub" data-i18n="talk_4_s">III Annual Web Conference of the International Society for the Philosophy of the Sciences of the Mind.</span></div><div class="index-meta">ISPSM</div></div>
             <div class="index-row"><div class="index-date">2025-09-04</div><div><div class="index-title" data-i18n="talk_5_t">Explanatory Affect Theory: Heuristics of a Lakatosian Program</div><span class="index-sub" data-i18n="talk_5_s">III Meeting of the Graduate Program in Philosophy, University of Brasília.</span></div><div class="index-meta">UnB</div></div>
             <div class="index-row"><div class="index-date">2024-12-04</div><div><div class="index-title" data-i18n="talk_6_t">The Cartesian Sources of Noam Chomsky</div><span class="index-sub" data-i18n="talk_6_s">IX Philosophy Week of the Graduate Program in Philosophy, Federal University of Pernambuco.</span></div><div class="index-meta">UFPE</div></div>
             <div class="index-row"><div class="index-date">2024-10-10</div><div><div class="index-title" data-i18n="talk_7_t">Substantial Union and Knowledge through Signs in Descartes</div><span class="index-sub" data-i18n="talk_7_s">XX Meeting of the National Association of Graduate Studies in Philosophy.</span></div><div class="index-meta">ANPOF</div></div>
           </div>
         </details>
 
-        <div class="sub-heading"><span data-i18n="res_edu_h">Formação acadêmica</span></div>
+        <div class="sub-heading" id="sec-edu"><span data-i18n="res_edu_h">Education &amp; degrees</span></div>
         <div class="index-list">
           <div class="index-row"><div class="index-date">2027–2029</div><div><div class="index-title" data-i18n="edu_0_t">Université Paris Cité, Linguistics Training and Research Unit</div><span class="index-sub" data-i18n="edu_0">MSc LOGOS (Linguistics track).</span></div><div class="index-meta" data-i18n="loc_paris">Paris, France</div></div>
           <div class="index-row"><div class="index-date">2026–2027</div><div><div class="index-title" data-i18n="edu_1_t">Université Paris Cité, Linguistics Training and Research Unit</div><span class="index-sub" data-i18n="edu_1">BSc in Theoretical, Experimental and Computational Linguistics.</span></div><div class="index-meta" data-i18n="loc_paris">Paris, France</div></div>
@@ -692,27 +706,33 @@
           <div class="index-row"><div class="index-date">2017–2019</div><div><div class="index-title" data-i18n="edu_4_t">Parque Belém State Technical School</div><span class="index-sub" data-i18n="edu_4">Technical High School Diploma in Internet Computing.</span></div><div class="index-meta" data-i18n="loc_sp">São Paulo, Brazil</div></div>
         </div>
 
-        <div class="sub-heading"><span data-i18n="res_teach_h">Experiência de ensino</span><span>03</span></div>
+        <div class="sub-heading" id="sec-teach"><span data-i18n="res_teach_h">Teaching experience</span><span>03</span></div>
         <div class="index-list">
-          <div class="index-row"><div class="index-date">2025-04–07</div><div><div class="index-title" data-i18n="t_1_t">Teaching Assistant — Philosophical Theories of Language</div><span class="index-sub" data-i18n="t_1_s">University of Brasília, Department of Philosophy.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
-          <div class="index-row"><div class="index-date">2024-03–2025-03</div><div><div class="index-title" data-i18n="t_2_t">Volunteer Instructor — History of the French Language &amp; Spoken and Written French 3 (CEFR B1)</div><span class="index-sub" data-i18n="t_2_s">University of Brasília, Department of Foreign Languages and Translation.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
-          <div class="index-row"><div class="index-date">2023-02–07</div><div><div class="index-title" data-i18n="t_3_t">French Language Teaching Intern — Basic French 2 (CEFR A2)</div><span class="index-sub" data-i18n="t_3_s">University of Brasília, Permanent University Outreach Program UnB Idiomas.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
+          <div class="index-row"><div class="index-date">2025-04–07</div><div><div class="index-title" data-i18n="t_1_t">Teaching Assistant — Philosophical Theories of Language (6h)</div><span class="index-sub" data-i18n="t_1_s">University of Brasília, Department of Philosophy.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
+          <div class="index-row"><div class="index-date">2024-03–2025-03</div><div><div class="index-title" data-i18n="t_2_t">Volunteer Instructor — History of the French Language (60h) &amp; Spoken and Written French 3, CEFR B1 (90h)</div><span class="index-sub" data-i18n="t_2_s">University of Brasília, Department of Foreign Languages and Translation.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
+          <div class="index-row"><div class="index-date">2023-02–07</div><div><div class="index-title" data-i18n="t_3_t">French Language Teaching Intern — Basic French 2, CEFR A2 (30h)</div><span class="index-sub" data-i18n="t_3_s">University of Brasília, Permanent University Outreach Program UnB Idiomas.</span></div><div class="index-meta" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
         </div>
       </section>
 
       <section id="view-arte" class="view">
-        <div class="section-label" data-i18n="art_label">Prática musical e sonora</div>
-        <h2 class="section-heading" data-i18n="art_heading">Improvisação, teatro e som</h2>
+        <div class="section-label" data-i18n="art_label">Artistic &amp; musical practice</div>
+        <h2 class="section-heading" data-i18n="art_heading">Improvisation <span class="heading-muted">&amp; sound</span></h2>
         <p style="color:var(--muted); max-width:64ch; font-size:15px; margin-bottom:24px;" data-i18n="art_intro">
-          Minha prática artística dialoga diretamente com a pesquisa em cognição musical, notação gráfica e improvisação não idiomática.
+          My artistic practice engages directly with my research in music cognition, graphic notation, and non-idiomatic improvisation.
         </p>
-        <div class="sub-heading"><span data-i18n="art_exp_h">Atuação e coletivos</span></div>
+        <nav class="page-jump" aria-label="Art sections">
+          <a href="#sec-art-exp" data-i18n="jump_art_1">01 Ensembles</a>
+          <a href="#sec-art-book" data-i18n="jump_art_2">02 Writing</a>
+          <a href="#sec-art-audio" data-i18n="jump_art_3">03 Audio archive</a>
+        </nav>
+
+        <div class="sub-heading" id="sec-art-exp"><span data-i18n="art_exp_h">Ensembles &amp; projects</span></div>
         <article class="art-block">
           <div><div class="art-period">2025-05 — 2026-07</div><div class="art-loc" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
           <div>
             <h3 class="art-title" data-i18n="art_1_title">Laboratório de Improvisação Objeto e Processo</h3>
-            <div class="art-role" data-i18n="art_1_role">Violinista e teremista</div>
-            <p class="art-desc" data-i18n="art_1_desc">Grupo universitário de pesquisa e performance dedicado à música improvisada não idiomática, explorando escuta coletiva, gestualidade e timbres estendidos no violino e no teremim.</p>
+            <div class="art-role" data-i18n="art_1_role">Violinist &amp; thereminist</div>
+            <p class="art-desc" data-i18n="art_1_desc">University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.</p>
           </div>
           <div class="art-carousel-col" data-carousel="music">
             <div class="art-carousel-frame">
@@ -752,8 +772,8 @@
           <div><div class="art-period">2022 — 2026</div><div class="art-loc" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
           <div>
             <h3 class="art-title" data-i18n="art_2_title">En Classe et en Scène</h3>
-            <div class="art-role" data-i18n="art_2_role">Ator, compositor e sound designer</div>
-            <p class="art-desc" data-i18n="art_2_desc">Grupo universitário de teatro em língua francesa; criação de desenho sonoro original e partituras gráficas para montagens cênicas.</p>
+            <div class="art-role" data-i18n="art_2_role">Actor, composer &amp; sound designer</div>
+            <p class="art-desc" data-i18n="art_2_desc">French-language university theater group; original sound design and graphic scores for stage productions.</p>
           </div>
           <div class="art-carousel-col" data-carousel="theater">
             <div class="art-carousel-frame">
@@ -799,7 +819,7 @@
           </div>
         </article>
 
-        <div class="sub-heading"><span data-i18n="art_book_h">Writing</span></div>
+        <div class="sub-heading" id="sec-art-book"><span data-i18n="art_book_h">Writing</span></div>
         <article class="book-block">
           <div>
             <div class="art-period">2023</div>
@@ -822,7 +842,7 @@
           </div>
         </article>
 
-        <div class="sub-heading"><span data-i18n="art_audio_h">Arquivo de áudio</span></div>
+        <div class="sub-heading" id="sec-art-audio"><span data-i18n="art_audio_h">Audio archive</span></div>
         <div class="soundcloud-box">
           <strong class="mono" style="font-size:11px; color:var(--accent); display:block; margin-bottom:14px;" data-i18n="art_ph_k">SOUNDCLOUD</strong>
           <div class="soundcloud-list">
@@ -877,16 +897,16 @@
       </section>
 
       <section id="view-contato" class="view">
-        <div class="section-label" data-i18n="con_label">Correspondência</div>
-        <h2 class="section-heading" data-i18n="con_heading">Contato</h2>
+        <div class="section-label" data-i18n="con_label">Correspondence</div>
+        <h2 class="section-heading" data-i18n="con_heading">Contact</h2>
         <div class="contact-grid">
           <div>
-            <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px; max-width:44ch;" data-i18n="con_desc">Para consultas acadêmicas, colaborações de pesquisa, convites para palestras ou projetos musicais e sonoros, escreva diretamente para:</p>
+            <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px; max-width:44ch;" data-i18n="con_desc">For academic enquiries, research collaborations, talks, or musical and sound projects, write directly to:</p>
             <a class="contact-email" href="mailto:lucca.gadelha-greco@etu.u-paris.fr">lucca.gadelha-greco@etu.u-paris.fr</a>
-            <div class="mono" style="font-size:12px; color:var(--muted); margin-top:8px;" data-i18n="con_loc">Paris</div>
+            <div class="mono" style="font-size:12px; color:var(--muted); margin-top:8px;" data-i18n="con_loc">Paris, France</div>
           </div>
           <div>
-            <div class="sub-heading" style="margin-top:0;"><span data-i18n="con_links_h">Perfis e índices</span></div>
+            <div class="sub-heading" style="margin-top:0;"><span data-i18n="con_links_h">Profiles &amp; indices</span></div>
             <a class="link-row" href="https://orcid.org/0009-0006-9721-6829" target="_blank" rel="noopener">
               <span>ORCID</span>
               <span>↗</span>
@@ -933,11 +953,15 @@
           meta_contact_k: 'Contato',
           ph_title: 'Retrato Profissional', ph_desc: 'Espaço reservado para fotografia (4:5).', photo_cap: 'Foto: [Crédito do fotógrafo]',
           loc_paris: 'Paris, França', loc_brasilia: 'Brasília, Brasil', loc_sp: 'São Paulo, Brasil', loc_nijmegen: 'Nijmegen, Países Baixos', loc_uberlandia: 'Uberlândia, Brasil',
-          res_label: 'Trajetória acadêmica', res_heading: 'Pesquisa e formação', res_int_h: 'Interesses de pesquisa',
+          res_label: 'Trajetória acadêmica',
+          res_heading: 'Pesquisa <span class="heading-muted">&amp; formação</span>',
+          jump_res_1: '01 Interesses', jump_res_2: '02 Experiência', jump_res_3: '03 Publicações',
+          jump_res_4: '04 Comunicações', jump_res_5: '05 Formação', jump_res_6: '06 Ensino',
+          res_int_h: 'Interesses de pesquisa',
           int_1: 'Cognição musical', int_1_a: 'Arquitetônica para uma ciência da cognição musical', int_1_b: 'Improvisação não idiomática como objeto empírico', int_1_c: 'Natureza e aquisição da faculdade musical', int_2: 'Linguística formal e cognitiva', int_2_a: 'Fonética acústica', int_2_b: 'Fonologia experimental', int_2_c: 'Sintaxe e semântica contrastivas de línguas românicas', int_3: 'Epistemologia das ciências cognitivas', int_3_a: 'Empirização da psicologia cognitiva', int_3_b: 'Fundamentos e heurística da linguística gerativa', int_4: 'Filosofia do século XVII', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Experiência de pesquisa',
           re_1_t: 'Estagiário de pesquisa (futuro) — Max Planck Institute for Psycholinguistics',
-          re_1_d: 'Orient. Birgit Knudsen & Antje Meyer. Codificação fonológica e métodos comportamentais; replicação de Meyer (1990) sobre planejamento da fala sob linhas de base contemporâneas de resposta visual.',
+          re_1_d: 'Orient. Birgit Knudsen &amp; Antje Meyer. Codificação fonológica e métodos comportamentais; replicação de Meyer (1990) sobre planejamento da fala sob linhas de base contemporâneas de resposta visual.',
           re_2_t: 'Estagiário de pesquisa (futuro) — Laboratoire de Linguistique Formelle, Université Paris Cité',
           re_2_d: 'Orient. Jalal Al-Tamimi. Correlatos acústicos da produção da fala e análise fonética quantitativa.',
           re_3_t: 'Estagiário de pesquisa — Laboratoire de Linguistique Formelle, Université Paris Cité',
@@ -945,7 +969,7 @@
           re_4_t: 'Bolsista de pesquisa (Mestrado) — Programa de Pós-Graduação em Filosofia, Universidade de Brasília',
           re_4_d: 'Bolsa institucional por mérito para dedicação exclusiva à pesquisa de mestrado em filosofia moderna e linguística gerativa.',
           res_pubs_h: 'Publicações em periódicos e anais', pub_journal: 'Artigo', pub_chapter: 'Capítulo / Anais',
-          res_talks_h: 'Comunicações com revisão por pares', 
+          res_talks_h: 'Comunicações com revisão por pares',
           talk_1_t: 'Descrição Emergente e a Busca por um Terreno Comum na Estética Musical',
           talk_1_s: '1ª Conferência do Max Planck Institute for Empirical Aesthetics.',
           talk_2_t: 'O Estatuto dos Signos na Filosofia Cartesiana',
@@ -964,7 +988,7 @@
           edu_0_t: 'Université Paris Cité, Departamento de Linguística',
           edu_0: 'Mestrado LOGOS (habilitação em Linguística).',
           edu_1_t: 'Université Paris Cité, Departamento de Linguística',
-          edu_1: 'Bachalerado em Linguística Teórica, Experimental e Computacional.',
+          edu_1: 'Bacharelado em Linguística Teórica, Experimental e Computacional.',
           edu_2_t: 'Universidade de Brasília, Instituto de Ciências Humanas',
           edu_2: 'Mestrado em Filosofia (orient. André Leclerc). Dissertação: As Fontes Cartesianas de Noam Chomsky.',
           edu_3_t: 'Universidade de Brasília, Instituto de Letras',
@@ -978,7 +1002,10 @@
           t_2_s: 'Universidade de Brasília, Departamento de Línguas Estrangeiras e Tradução.',
           t_3_t: 'Estagiário de ensino de francês — Francês Básico 2, CEFR A2 (30h)',
           t_3_s: 'Universidade de Brasília, Programa Permanente de Extensão UnB Idiomas.',
-          art_label: 'Prática musical e sonora', art_heading: 'Improvisação, teatro e som', art_intro: 'Minha prática artística dialoga diretamente com a pesquisa em cognição musical, notação gráfica e improvisação não idiomática.', art_exp_h: 'Atuação e coletivos',
+          art_label: 'Prática musical e sonora',
+          art_heading: 'Improvisação <span class="heading-muted">&amp; som</span>',
+          jump_art_1: '01 Coletivos', jump_art_2: '02 Escrita', jump_art_3: '03 Arquivo de áudio',
+          art_intro: 'Minha prática artística dialoga diretamente com a pesquisa em cognição musical, notação gráfica e improvisação não idiomática.', art_exp_h: 'Atuação e coletivos',
           art_1_title: 'Laboratório de Improvisação Objeto e Processo',
           art_1_role: 'Violinista e teremista', art_1_desc: 'Grupo universitário de pesquisa e performance dedicado à música improvisada não idiomática, explorando escuta coletiva, gestualidade e timbres estendidos no violino e no teremim.',
           art_2_title: 'En Classe et en Scène',
@@ -986,7 +1013,7 @@
           art_3_role: 'Música eletrônica experimental', art_3_desc: 'Projeto pessoal de música eletrônica experimental focado em sintetizadores FM, explorando modulação tímbrica, texturas algorítmicas e estruturas sonoras não lineares.',
           art_book_h: 'Escrita', art_book_meta: 'Poesia · ISBN 978-65-5900-529-1', art_book_link: 'Editora ↗', art_book_ph_t: 'Capa',
           art_audio_h: 'Arquivo de áudio', art_ph_k: 'SOUNDCLOUD',
-          code_label: 'GitHub · greco-lucca', code_heading: 'Código & Repositórios',
+          code_label: 'GitHub · greco-lucca', code_heading: 'Código &amp; Repositórios',
           code_intro: 'Repositórios públicos obtidos diretamente de github.com/greco-lucca. Clique em qualquer repositório para abrir a descrição e o link.',
           code_loading: 'Carregando repositórios do GitHub…',
           code_empty: 'Nenhum repositório público encontrado em github.com/greco-lucca ainda.',
@@ -998,18 +1025,23 @@
           nav_perfil: 'Profil', nav_pesquisa: 'Recherche', nav_arte: 'Art', nav_codigo: 'Code', nav_contato: 'Contact',
           hero_label: 'Profil',
           hero_role: 'Chercheur à la croisée de la philosophie des sciences cognitives, de la linguistique et de la cognition musicale. Théréministe engagé dans l’improvisation non idiomatique et la musique électronique expérimentale.',
-          hero_bio: 'Actuellement en master transdisciplinaire LOGOS (parcours Sciences du Langage) à l’Université Paris Cité, réunissant linguistique, philosophie, logique mathématique et informatique fondamentale. Titulaire d’un master en philosophie de l’Université de Brasília et membre du groupe de recherche Mente em Ação (CNPq/UnB).',meta_affil_k: 'Affiliation actuelle', meta_affil_v: 'Université Paris Cité · 2027–2029',
+          hero_bio: 'Actuellement en master transdisciplinaire LOGOS (parcours Sciences du Langage) à l’Université Paris Cité, réunissant linguistique, philosophie, logique mathématique et informatique fondamentale. Titulaire d’un master en philosophie de l’Université de Brasília et membre du groupe de recherche Mente em Ação (CNPq/UnB).',
+          meta_affil_k: 'Affiliation actuelle', meta_affil_v: 'Université Paris Cité · 2027–2029',
           meta_group_k: 'Groupe de recherche', meta_group_v: 'Mente em Ação · 2024–présent',
           meta_deg_k: 'Formation',
           meta_deg_v: 'Licence en Linguistique Théorique, Expérimentale et Informatique (2027) · Master en Philosophie (2026) · Licence en Langue et Littérature Françaises (2023)',
           meta_contact_k: 'Contact',
           ph_title: 'Portrait Professionnel', ph_desc: 'Espace réservé pour une photographie (4:5).', photo_cap: 'Photo : [Crédit photographe]',
           loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brésil', loc_sp: 'São Paulo, Brésil', loc_nijmegen: 'Nimègue, Pays-Bas', loc_uberlandia: 'Uberlândia, Brésil',
-          res_label: 'Parcours académique', res_heading: 'Recherche et formation', res_int_h: 'Intérêts de recherche',
+          res_label: 'Parcours académique',
+          res_heading: 'Recherche <span class="heading-muted">&amp; formation</span>',
+          jump_res_1: '01 Intérêts', jump_res_2: '02 Expérience', jump_res_3: '03 Publications',
+          jump_res_4: '04 Communications', jump_res_5: '05 Formation', jump_res_6: '06 Enseignement',
+          res_int_h: 'Intérêts de recherche',
           int_1: 'Cognition musicale', int_1_a: 'Architectonique pour une science de la cognition musicale', int_1_b: 'L’improvisation non idiomatique comme objet empirique', int_1_c: 'Nature et acquisition de la faculté musicale', int_2: 'Linguistique formelle et cognitive', int_2_a: 'Phonétique acoustique', int_2_b: 'Phonologie expérimentale', int_2_c: 'Syntaxe et sémantique contrastives des langues romanes', int_3: 'Épistémologie des sciences cognitives', int_3_a: 'Empirisation de la psychologie cognitive', int_3_b: 'Fondements et heuristique de la linguistique générative', int_4: 'Philosophie du XVIIe siècle', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Expérience de recherche',
           re_1_t: 'Stagiaire de recherche (à venir) — Max Planck Institute for Psycholinguistics',
-          re_1_d: 'Dir. Birgit Knudsen & Antje Meyer. Encodage phonologique et méthodes comportementales ; réplication de Meyer (1990) sur la planification de la parole.',
+          re_1_d: 'Dir. Birgit Knudsen &amp; Antje Meyer. Encodage phonologique et méthodes comportementales ; réplication de Meyer (1990) sur la planification de la parole.',
           re_2_t: 'Stagiaire de recherche (à venir) — Laboratoire de Linguistique Formelle, Université Paris Cité',
           re_2_d: 'Dir. Jalal Al-Tamimi. Corrélats acoustiques de la production de la parole et analyse phonétique quantitative.',
           re_3_t: 'Stagiaire de recherche — Laboratoire de Linguistique Formelle, Université Paris Cité',
@@ -1017,7 +1049,7 @@
           re_4_t: 'Boursier de recherche (Master) — Programme de Master en Philosophie, Université de Brasília',
           re_4_d: 'Bourse institutionnelle au mérite finançant la recherche de Master à temps plein sur la philosophie moderne et la linguistique générative.',
           res_pubs_h: 'Publications et actes', pub_journal: 'Article', pub_chapter: 'Chapitre / Actes',
-          res_talks_h: 'Communications avec comité de lecture', 
+          res_talks_h: 'Communications avec comité de lecture',
           talk_1_t: 'Description Émergente et la Recherche d’un Terrain d’Entente en Esthétique Musicale',
           talk_1_s: '1re Conférence du Max Planck Institute for Empirical Aesthetics.',
           talk_2_t: 'Le Statut des Signes dans la Philosophie Cartésienne',
@@ -1027,16 +1059,16 @@
           talk_4_t: 'Théorie de l’Affect et l’Expansion du Naturalisme Méthodologique de Chomsky',
           talk_4_s: 'IIIe Conférence Web Annuelle de l’International Society for the Philosophy of the Sciences of the Mind.',
           talk_5_t: 'Théorie Explicative de l’Affect : Heuristique d’un Programme Lakatosien',
-          talk_5_s: 'IIIe Rencontre du Programme d’Études Supérieures en Philosophie, Université de Brasília.',          
+          talk_5_s: 'IIIe Rencontre du Programme d’Études Supérieures en Philosophie, Université de Brasília.',
           talk_6_t: 'Les Sources Cartésiennes de Noam Chomsky',
-          talk_6_s: 'IXe Semaine de Philosophie du Programme d’Études Supérieures en Philosophie, Université Fédérale de Pernambuco.',          
+          talk_6_s: 'IXe Semaine de Philosophie du Programme d’Études Supérieures en Philosophie, Université Fédérale de Pernambuco.',
           talk_7_t: 'Union Substantielle et Connaissance par Signes chez Descartes',
           talk_7_s: 'XXe Rencontre de l’Association Nationale d’Études Supérieures en Philosophie.',
           res_edu_h: 'Formation académique',
           edu_0_t: 'Université Paris Cité, UFR Linguistique',
           edu_0: 'Master LOGOS (parcours Sciences du Langage).',
           edu_1_t: 'Université Paris Cité, UFR Linguistique',
-          edu_1: 'Licence en Linguistique Théorique, Expérimental et Informatique.',
+          edu_1: 'Licence en Linguistique Théorique, Expérimentale et Informatique.',
           edu_2_t: 'Université de Brasília, Institut des Sciences Humaines',
           edu_2: 'Master en Philosophie (dir. André Leclerc). Mémoire : Les Sources Cartésiennes de Noam Chomsky.',
           edu_3_t: 'Université de Brasília, Institut des Lettres',
@@ -1050,7 +1082,10 @@
           t_2_s: 'Université de Brasília, Département des Langues Étrangères et Traduction.',
           t_3_t: 'Stagiaire en enseignement du français — Français de base 2, CECR A2 (30h)',
           t_3_s: 'Université de Brasília, Programme Permanent de Rayonnement Universitaire UnB Idiomas.',
-          art_label: 'Pratique musicale et sonore', art_heading: 'Improvisation, théâtre et son', art_intro: 'Ma pratique artistique dialogue directement avec mes recherches en cognition musicale, notation graphique et improvisation non idiomatique.', art_exp_h: 'Collectifs et projets',
+          art_label: 'Pratique musicale et sonore',
+          art_heading: 'Improvisation <span class="heading-muted">&amp; son</span>',
+          jump_art_1: '01 Collectifs', jump_art_2: '02 Écriture', jump_art_3: '03 Archive audio',
+          art_intro: 'Ma pratique artistique dialogue directement avec mes recherches en cognition musicale, notation graphique et improvisation non idiomatique.', art_exp_h: 'Collectifs et projets',
           art_1_title: 'Laboratório de Improvisação Objeto e Processo',
           art_1_role: 'Violoniste et thérémiste', art_1_desc: 'Groupe universitaire de recherche et performance dédié à la musique improvisée non idiomatique, explorant écoute collective, gestualité et timbres étendus.',
           art_2_title: 'En Classe et en Scène',
@@ -1058,7 +1093,7 @@
           art_3_role: 'Musique électronique expérimentale', art_3_desc: 'Projet personnel de musique électronique expérimentale centré sur la synthèse FM, explorant la modulation de timbre, les textures algorithmiques et les structures sonores non linéaires.',
           art_book_h: 'Écriture', art_book_meta: 'Poésie · ISBN 978-65-5900-529-1', art_book_link: 'Éditeur ↗', art_book_ph_t: 'Couverture',
           art_audio_h: 'Archive audio', art_ph_k: 'SOUNDCLOUD',
-          code_label: 'GitHub · greco-lucca', code_heading: 'Code & Dépôts',
+          code_label: 'GitHub · greco-lucca', code_heading: 'Code &amp; Dépôts',
           code_intro: 'Dépôts publics récupérés directement depuis github.com/greco-lucca. Cliquez sur un dépôt pour lire sa description et ouvrir le lien.',
           code_loading: 'Chargement des dépôts depuis GitHub…',
           code_empty: 'Aucun dépôt public trouvé sur github.com/greco-lucca pour le moment.',
@@ -1078,19 +1113,23 @@
           meta_contact_k: 'Contact',
           ph_title: 'Professional Portrait', ph_desc: 'Reserved space for a photograph (4:5).', photo_cap: 'Photo: [Photographer credit]',
           loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brazil', loc_sp: 'São Paulo, Brazil', loc_nijmegen: 'Nijmegen, Netherlands', loc_uberlandia: 'Uberlândia, Brazil',
-          res_label: 'Academic record', res_heading: 'Research and education', res_int_h: 'Research interests',
+          res_label: 'Academic record',
+          res_heading: 'Research <span class="heading-muted">&amp; education</span>',
+          jump_res_1: '01 Interests', jump_res_2: '02 Experience', jump_res_3: '03 Publications',
+          jump_res_4: '04 Talks', jump_res_5: '05 Education', jump_res_6: '06 Teaching',
+          res_int_h: 'Research interests',
           int_1: 'Music cognition', int_1_a: 'Architectonics for a science of music cognition', int_1_b: 'Nature and acquisition of the musical faculty', int_1_c: 'Non-idiomatic improvisation as an empirical object', int_2: 'Formal and cognitive linguistics', int_2_a: 'Acoustic phonetics', int_2_b: 'Contrastive syntax and semantics of Romance languages', int_2_c: 'Experimental phonology', int_3: 'Epistemology of cognitive sciences', int_3_a: 'Empiricization of cognitive psychology', int_3_b: 'Foundations and heuristics of generative linguistics', int_4: 'Seventeenth-century philosophy', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Research experience',
           re_1_t: 'Incoming Research Intern — Max Planck Institute for Psycholinguistics',
-          re_1_d: 'Adv. Birgit Knudsen & Antje Meyer. Phonological encoding and behavioral methods; replication of Meyer (1990) on speech planning under contemporary visual-response baselines.',
+          re_1_d: 'Adv. Birgit Knudsen &amp; Antje Meyer. Phonological encoding and behavioral methods; replication of Meyer (1990) on speech planning under contemporary visual-response baselines.',
           re_2_t: 'Incoming Research Intern — Laboratoire de Linguistique Formelle, Université Paris Cité',
           re_2_d: 'Adv. Jalal Al-Tamimi. Acoustic correlates of speech production and quantitative phonetic analysis.',
           re_3_t: 'Research Intern — Laboratoire de Linguistique Formelle, Université Paris Cité',
           re_3_d: 'Adv. Lisa Brunetti. Syntax-semantics interface in Romance languages; literature review on possessive/predicative ambiguity in binominal constructions.',
           re_4_t: 'Graduate Research Fellow — Graduate Program in Philosophy, University of Brasília',
-          re_4_d: 'Merit-based institutional fellowship funding full-time MA research on early modern linguistics and philosophy of mind.',
-          res_pubs_h: 'Journal publications & refereed conference proceedings', pub_journal: 'Article', pub_chapter: 'Chapter / Proceedings',
-          res_talks_h: 'Refereed conference presentations', 
+          re_4_d: 'Merit-based institutional fellowship funding full-time MA research on early modern philosophy and generative linguistics.',
+          res_pubs_h: 'Journal publications &amp; refereed conference proceedings', pub_journal: 'Article', pub_chapter: 'Chapter / Proceedings',
+          res_talks_h: 'Refereed conference presentations',
           talk_1_t: 'Emergent Description and the Search for Common Ground in Music Aesthetics',
           talk_1_s: '1st Max Planck Institute for Empirical Aesthetics Conference.',
           talk_2_t: 'The Status of Signs in Cartesian Philosophy',
@@ -1104,8 +1143,8 @@
           talk_6_t: 'The Cartesian Sources of Noam Chomsky',
           talk_6_s: 'IX Philosophy Week of the Graduate Program in Philosophy, Federal University of Pernambuco.',
           talk_7_t: 'Substantial Union and Knowledge through Signs in Descartes',
-          talk_7_s: 'XX Meeting of the National Association of Graduate Studies in Philosophy.',  
-          res_edu_h: 'Education & degrees',
+          talk_7_s: 'XX Meeting of the National Association of Graduate Studies in Philosophy.',
+          res_edu_h: 'Education &amp; degrees',
           edu_0_t: 'Université Paris Cité, Linguistics Training and Research Unit',
           edu_0: 'MSc LOGOS (Linguistics track).',
           edu_1_t: 'Université Paris Cité, Linguistics Training and Research Unit',
@@ -1119,25 +1158,28 @@
           res_teach_h: 'Teaching experience',
           t_1_t: 'Teaching Assistant — Philosophical Theories of Language (6h)',
           t_1_s: 'University of Brasília, Department of Philosophy.',
-          t_2_t: 'Volunteer Instructor — History of the French Language (60h) & Spoken and Written French 3, CEFR B1 (90h)',
+          t_2_t: 'Volunteer Instructor — History of the French Language (60h) &amp; Spoken and Written French 3, CEFR B1 (90h)',
           t_2_s: 'University of Brasília, Department of Foreign Languages and Translation.',
           t_3_t: 'French Language Teaching Intern — Basic French 2, CEFR A2 (30h)',
           t_3_s: 'University of Brasília, Permanent University Outreach Program UnB Idiomas.',
-          art_label: 'Artistic & musical practice', art_heading: 'Improvisation, theater, and sound', art_intro: 'My artistic practice engages directly with my research in music cognition, graphic notation, and non-idiomatic improvisation.', art_exp_h: 'Ensembles & projects',
+          art_label: 'Artistic &amp; musical practice',
+          art_heading: 'Improvisation <span class="heading-muted">&amp; sound</span>',
+          jump_art_1: '01 Ensembles', jump_art_2: '02 Writing', jump_art_3: '03 Audio archive',
+          art_intro: 'My artistic practice engages directly with my research in music cognition, graphic notation, and non-idiomatic improvisation.', art_exp_h: 'Ensembles &amp; projects',
           art_1_title: 'Laboratório de Improvisação Objeto e Processo',
-          art_1_role: 'Violinist & thereminist', art_1_desc: 'University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.',
+          art_1_role: 'Violinist &amp; thereminist', art_1_desc: 'University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.',
           art_2_title: 'En Classe et en Scène',
-          art_2_role: 'Actor, composer & sound designer', art_2_desc: 'French-language university theater group; original sound design and graphic scores for stage productions.',
+          art_2_role: 'Actor, composer &amp; sound designer', art_2_desc: 'French-language university theater group; original sound design and graphic scores for stage productions.',
           art_3_role: 'Experimental electronic music', art_3_desc: 'Personal experimental electronic music project centered on FM synthesis, exploring timbral modulation, algorithmic textures, and non-linear sonic structures.',
           art_book_h: 'Writing', art_book_meta: 'Poetry · ISBN 978-65-5900-529-1', art_book_link: 'Publisher ↗', art_book_ph_t: 'Cover',
           art_audio_h: 'Audio archive', art_ph_k: 'SOUNDCLOUD',
-          code_label: 'GitHub · greco-lucca', code_heading: 'Code & Repositories',
+          code_label: 'GitHub · greco-lucca', code_heading: 'Code &amp; Repositories',
           code_intro: 'Public repositories pulled directly from github.com/greco-lucca. Click any repository to inspect its description and link.',
           code_loading: 'Loading repositories from GitHub…',
           code_empty: 'No public repositories found on github.com/greco-lucca yet.',
           code_error: 'Unable to load repositories right now. Visit github.com/greco-lucca directly.',
           back_repos: '← Back to Code',
-          con_label: 'Correspondence', con_heading: 'Contact', con_desc: 'For academic enquiries, research collaborations, talks, or musical and sound projects, write directly to:', con_loc: 'Paris, France', con_links_h: 'Profiles & indices'
+          con_label: 'Correspondence', con_heading: 'Contact', con_desc: 'For academic enquiries, research collaborations, talks, or musical and sound projects, write directly to:', con_loc: 'Paris, France', con_links_h: 'Profiles &amp; indices'
         }
       };
 
@@ -1154,7 +1196,7 @@
         var els = document.querySelectorAll('[data-i18n]');
         for (var j = 0; j < els.length; j++) {
           var k = els[j].getAttribute('data-i18n');
-          if (i18n[lang] && i18n[lang][k] !== undefined) els[j].textContent = i18n[lang][k];
+          if (i18n[lang] && i18n[lang][k] !== undefined) els[j].innerHTML = i18n[lang][k];
         }
         renderRepos();
       }
