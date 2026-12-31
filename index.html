@@ -250,7 +250,7 @@
 
     footer { border-top: 1px solid var(--ink); padding: 16px 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
 
-    /* Responsivo consolidado */
+    /* Responsivo */
     @media (max-width: 860px) {
       header { grid-template-columns: 1fr auto; }
       nav { grid-column: 1 / -1; order: 3; justify-content: flex-start; gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -267,6 +267,13 @@
       .shell { padding: 0 18px; }
       .meta-grid { grid-template-columns: 1fr; }
       .meta-cell:nth-child(even) { padding-left: 0; border-left: none; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 0 18px; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .meta-cell:nth-child(even) { padding-left: 0; border-left: none; }
+      .page-jump { flex-direction: column; gap: 4px; }
+      .page-jump a { padding: 4px 0; }
     }
   </style>
 </head>
