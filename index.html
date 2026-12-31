@@ -32,8 +32,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; color: inherit; }
-    button { background: none; border: none; cursor: pointer; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     .tab-radio { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
@@ -71,16 +70,11 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
+      transition: opacity 0.18s ease;
     }
 
     .brand-dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
-    #tab-perfil:checked ~ .shell header .brand {
-      opacity: 0;
-      pointer-events: none;
-    }
-    header .brand {
-      transition: opacity 0.18s ease;
-    }
+    #tab-perfil:checked ~ .shell header .brand { opacity: 0; pointer-events: none; }
 
     nav { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; align-items: center; }
 
@@ -119,26 +113,12 @@
       display: block;
     }
 
-    /* Static non-scrolling Perfil on desktop, top-aligned to match all other tabs */
-    #tab-perfil:checked ~ .shell main {
-      justify-content: flex-start;
-      padding: 36px 0 16px;
-    }
+    #tab-perfil:checked ~ .shell main { justify-content: flex-start; padding: 36px 0 16px; }
     @media (min-width: 861px) {
-      #tab-perfil:checked ~ .shell {
-        height: 100vh;
-        overflow: hidden;
-      }
-      #tab-perfil:checked ~ .shell main {
-        min-height: 0;
-        overflow: hidden;
-      }
-      #tab-perfil:checked ~ .shell .hero-split {
-        align-items: start;
-      }
-      #tab-perfil:checked ~ .shell .photo-frame {
-        max-height: calc(100vh - 220px);
-      }
+      #tab-perfil:checked ~ .shell { height: 100vh; overflow: hidden; }
+      #tab-perfil:checked ~ .shell main { min-height: 0; overflow: hidden; }
+      #tab-perfil:checked ~ .shell .hero-split { align-items: start; }
+      #tab-perfil:checked ~ .shell .photo-frame { max-height: calc(100vh - 220px); }
     }
 
     .lang-switch { display: flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
@@ -149,45 +129,32 @@
     .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px; }
     .section-heading { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
     .heading-muted { color: var(--muted); font-weight: 400; }
+    .view-intro { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; max-width: 64ch; }
+    .view-intro.wide { font-size: 15px; max-width: none; }
+    .view-intro.narrow { max-width: 44ch; margin-bottom: 18px; }
+
     .page-jump { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 12px 0; margin: 20px 0 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
     .page-jump a { color: var(--muted); transition: color 0.15s ease; }
     .page-jump a:hover { color: var(--accent); }
     .sub-heading[id], details.talks-archive[id] { scroll-margin-top: 84px; }
+
     .sub-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-top: 48px; display: flex; justify-content: space-between; align-items: center; }
     .sub-heading:first-of-type { margin-top: 32px; }
+
+    /* Toggles unificados (+ / −) para details.talks-archive e details.interest-item */
     details.talks-archive { margin-top: 48px; }
-    details.talks-archive > summary.sub-heading {
-      list-style: none;
-      margin-top: 0;
-      cursor: pointer;
-      user-select: none;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    details.talks-archive > summary.sub-heading::-webkit-details-marker { display: none; }
+    details.talks-archive > summary.sub-heading { list-style: none; margin-top: 0; cursor: pointer; user-select: none; transition: color 0.15s ease, border-color 0.15s ease; }
     details.talks-archive > summary.sub-heading:hover { color: var(--ink); }
     details.talks-archive[open] > summary.sub-heading { color: var(--accent); border-bottom-color: var(--accent); }
-    details.talks-archive > summary .talks-label-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    details.talks-archive > summary .talks-toggle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1;
-      color: var(--muted);
-    }
-    details.talks-archive > summary .talks-toggle::before { content: '+'; }
-    details.talks-archive[open] > summary .talks-toggle::before { content: '−'; color: var(--accent); }
+    details.talks-archive > summary .talks-label-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    details > summary::-webkit-details-marker { display: none; }
+    .talks-toggle, .interest-toggle { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1; color: var(--muted); user-select: none; }
+    .talks-toggle::before, .interest-toggle::before { content: '+'; }
+    details[open] > summary .talks-toggle::before,
+    details[open] > summary .interest-toggle::before { content: '−'; color: var(--accent); }
 
-    /* Compact Hero Split so Perfil fits comfortably in 100vh without scrolling */
-    .hero-split {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 48px;
-      align-items: center;
-    }
-
+    /* Perfil */
+    .hero-split { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 48px; align-items: center; }
     .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4.4vw, 50px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; margin-bottom: 14px; }
     .hero-role { font-size: 16px; line-height: 1.48; color: var(--ink); margin-bottom: 14px; max-width: 56ch; }
     .hero-bio { color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 58ch; margin-bottom: 22px; }
@@ -198,35 +165,18 @@
     .meta-k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
     .meta-v { font-size: 13px; color: var(--ink); line-height: 1.4; }
 
-    .photo-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-    }
+    .photo-col, .art-carousel-col, .book-cover-col { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
+    .photo-frame { width: 100%; max-width: 310px; max-height: calc(100vh - 210px); border: 1px solid var(--ink); background: var(--surface); aspect-ratio: 4 / 5; position: relative; overflow: hidden; }
 
-    .photo-frame {
-      width: 100%;
-      max-width: 310px;
-      max-height: calc(100vh - 210px);
-      border: 1px solid var(--ink);
-      background: var(--surface);
-      aspect-ratio: 4 / 5;
-      position: relative;
-      overflow: hidden;
-    }
-    .photo-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Efeito P&B -> cor unificado para retrato e carrosséis */
+    .photo-frame img, .art-slide img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
       filter: grayscale(100%) contrast(1.06);
       transition: filter 0.3s ease;
     }
-    .photo-frame:hover img {
-      filter: grayscale(0%) contrast(1);
-    }
+    .photo-frame:hover img, .art-carousel-frame:hover .art-slide img { filter: grayscale(0%) contrast(1); }
+
     .photo-placeholder {
       position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px;
       background: linear-gradient(to right, rgba(0, 71, 171, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 71, 171, 0.04) 1px, transparent 1px), var(--surface);
@@ -234,65 +184,21 @@
     }
     .ph-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
     .ph-desc { font-size: 12.5px; color: var(--muted); max-width: 24ch; line-height: 1.45; }
-    .photo-caption {
-      width: 100%;
-      max-width: 310px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: flex-end;
-      padding-top: 8px;
-    }
+    .photo-caption { width: 100%; max-width: 310px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); display: flex; justify-content: flex-end; padding-top: 8px; }
 
+    /* Listas e índices */
     .index-list { width: 100%; }
     .index-row { display: grid; grid-template-columns: 96px 1fr 180px; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; transition: background 0.12s ease, padding-left 0.12s ease; }
     .index-row.clickable { cursor: pointer; }
-    .index-row.clickable:hover { background: var(--accent-soft); padding-left: 10px; }
+    .index-row.clickable:hover, details.interest-item > summary:hover { background: var(--accent-soft); padding-left: 10px; }
+
     details.interest-item { border-bottom: 1px solid var(--line); }
-    details.interest-item > summary {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 96px 1fr 24px;
-      gap: 20px;
-      padding: 16px 0;
-      align-items: baseline;
-      cursor: pointer;
-      transition: background 0.12s ease, padding-left 0.12s ease;
-    }
-    details.interest-item > summary::-webkit-details-marker { display: none; }
-    details.interest-item > summary:hover { background: var(--accent-soft); padding-left: 10px; }
-    details.interest-item > summary .index-title {
-      grid-column: 2;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    details.interest-item > summary .interest-toggle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1;
-      color: var(--muted);
-      user-select: none;
-    }
-    details.interest-item > summary .interest-toggle::before { content: '+'; }
-    details.interest-item[open] > summary .interest-toggle::before { content: '−'; color: var(--accent); }
+    details.interest-item > summary { list-style: none; display: grid; grid-template-columns: 96px 1fr 24px; gap: 20px; padding: 16px 0; align-items: baseline; cursor: pointer; transition: background 0.12s ease, padding-left 0.12s ease; }
+    details.interest-item > summary .index-title { grid-column: 2; display: inline-flex; align-items: baseline; gap: 8px; }
     details.interest-item[open] > summary .index-title { color: var(--accent); }
-    .interest-sublist {
-      list-style: none;
-      padding: 0 0 18px 116px;
-      margin: 0;
-    }
-    .interest-sublist li {
-      font-size: 13.5px;
-      color: var(--muted);
-      padding: 4px 0;
-      line-height: 1.5;
-    }
-    @media (max-width: 860px) {
-      details.interest-item > summary { grid-template-columns: 44px 1fr 20px; gap: 12px; }
-      .interest-sublist { padding: 0 0 16px 56px; }
-    }
+    .interest-sublist { list-style: none; padding: 0 0 18px 116px; margin: 0; }
+    .interest-sublist li { font-size: 13.5px; color: var(--muted); padding: 4px 0; line-height: 1.5; }
+
     .index-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
     .index-title { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.45; }
     .index-sub { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 4px; line-height: 1.5; }
@@ -300,171 +206,51 @@
     .doi-link { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--accent); border-bottom: 1px solid rgba(0, 71, 171, 0.35); display: inline-block; margin-top: 4px; }
     .doi-link:hover { border-bottom-color: var(--accent); }
 
-    .filter-btn { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 6px 12px; border: 1px solid var(--line); color: var(--muted); }
-    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
-
-    .gh-connector { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 14px 16px; margin: 24px 0 12px; }
-    .gh-input { border: 1px solid var(--ink); background: #fff; padding: 7px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 220px; flex: 1; max-width: 300px; }
-    .gh-btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 7px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
-    .gh-btn:hover { background: #003582; border-color: #003582; }
-    .gh-status { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-left: auto; }
-
+    /* Código */
     .readme-box { border: 1px solid var(--ink); background: var(--surface); padding: 24px 28px; margin-top: 20px; }
-    .readme-box pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; background: #fff; border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; margin: 16px 0; }
     .reader { max-width: 740px; }
     .back-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 24px; display: inline-block; }
     .reader-meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 28px; display: flex; gap: 18px; flex-wrap: wrap; }
     .reader-body p { font-size: 16px; line-height: 1.78; margin-bottom: 18px; color: #1f1f1d; }
 
+    /* Arte */
     .art-block { border-bottom: 1px solid var(--line); padding: 32px 0; display: grid; grid-template-columns: 160px 1fr 240px; gap: 32px; align-items: start; }
     .art-period { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 6px; }
     .art-loc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
     .art-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 6px; }
     .art-role { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
     .art-desc { font-size: 14.5px; color: #2b2b28; line-height: 1.65; max-width: 56ch; }
+    .stylized-name { font-family: 'Inter', sans-serif; letter-spacing: 0.04em; }
 
-    /* Carrossel / galeria retrato 4:5 por coletivo */
-    .art-carousel-col { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
-    .art-carousel-frame {
-      width: 100%;
-      max-width: 240px;
-      aspect-ratio: 4 / 5;
-      border: 1px solid var(--ink);
-      background: var(--surface);
-      position: relative;
-      overflow: hidden;
-    }
-    .art-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .art-slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .art-slide img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: grayscale(100%) contrast(1.06);
-      transition: filter 0.3s ease;
-    }
-    .art-carousel-frame:hover .art-slide img {
-      filter: grayscale(0%) contrast(1);
-    }
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .carousel-btn {
-      width: 20px;
-      height: 20px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .carousel-btn:hover {
-      color: var(--accent);
-      border-color: var(--line);
-    }
-    .art-carousel-meta {
-      width: 100%;
-      max-width: 240px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .art-carousel-frame { width: 100%; max-width: 240px; aspect-ratio: 4 / 5; border: 1px solid var(--ink); background: var(--surface); position: relative; overflow: hidden; }
+    .art-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+    .art-slide.active { opacity: 1; pointer-events: auto; }
+    .carousel-controls { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+    .carousel-btn { width: 20px; height: 20px; background: transparent; border: 1px solid transparent; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: color 0.15s ease, border-color 0.15s ease; }
+    .carousel-btn:hover { color: var(--accent); border-color: var(--line); }
+    .art-carousel-meta { width: 100%; max-width: 240px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
     .carousel-counter { white-space: nowrap; color: var(--accent); font-weight: 500; font-size: 10px; margin: 0 2px; }
 
-    /* Lista de players do SoundCloud */
     .soundcloud-box { margin-top: 24px; border: 1px solid var(--line); padding: 20px; background: var(--surface); }
     .soundcloud-list { display: flex; flex-direction: column; gap: 20px; }
     .soundcloud-item { display: flex; flex-direction: column; gap: 6px; }
     .soundcloud-artist { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
     .soundcloud-box iframe { width: 100%; height: 166px; border: 0; display: block; }
 
-    .book-block {
-      border-bottom: 1px solid var(--line);
-      padding: 28px 0;
-      display: grid;
-      grid-template-columns: 160px 1fr 180px;
-      gap: 32px;
-      align-items: start;
-    }
-    .book-cover-col { display: flex; flex-direction: column; align-items: flex-end; width: 100%; }
-    .book-cover-frame {
-      width: 100%;
-      max-width: 180px;
-      aspect-ratio: 4 / 5;
-      border: 1px solid var(--ink);
-      background: var(--surface);
-      position: relative;
-      overflow: hidden;
-    }
-    .book-cover-frame img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .book-block { border-bottom: 1px solid var(--line); padding: 28px 0; display: grid; grid-template-columns: 160px 1fr 180px; gap: 32px; align-items: start; }
+    .book-cover-frame { width: 100%; max-width: 180px; aspect-ratio: 4 / 5; border: 1px solid var(--ink); background: var(--surface); position: relative; overflow: hidden; }
 
+    /* Contato */
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 28px; }
     .contact-email { font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 2.8vw, 28px); font-weight: 500; color: var(--accent); letter-spacing: -0.02em; word-break: break-all; border-bottom: 1px solid rgba(0, 71, 171, 0.35); display: inline-block; margin-bottom: 14px; }
-    .link-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14.5px;
-      font-weight: 500;
-      transition: background 0.12s ease, padding-left 0.12s ease, color 0.12s ease;
-    }
-    .link-row:hover {
-      background: var(--accent-soft);
-      padding-left: 10px;
-      color: var(--accent);
-    }
+    .link-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; font-weight: 500; transition: background 0.12s ease, padding-left 0.12s ease, color 0.12s ease; }
+    .link-row:hover { background: var(--accent-soft); padding-left: 10px; color: var(--accent); }
     .link-row span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
     .link-row:hover span:last-child { color: var(--accent); }
 
-    footer {
-      border-top: 1px solid var(--ink);
-      padding: 16px 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    footer { border-top: 1px solid var(--ink); padding: 16px 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
 
+    /* Responsivo consolidado */
     @media (max-width: 860px) {
       header { grid-template-columns: 1fr auto; }
       nav { grid-column: 1 / -1; order: 3; justify-content: flex-start; gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -474,7 +260,8 @@
       .art-carousel-frame, .art-carousel-meta { max-width: 260px; }
       .index-row { grid-template-columns: 1fr; gap: 4px; }
       .index-meta { text-align: left; }
-      .gh-status { margin-left: 0; width: 100%; }
+      details.interest-item > summary { grid-template-columns: 44px 1fr 20px; gap: 12px; }
+      .interest-sublist { padding: 0 0 16px 56px; }
     }
     @media (max-width: 520px) {
       .shell { padding: 0 18px; }
@@ -497,7 +284,7 @@
         <span>Lucca Gadelha Greco</span>
       </label>
 
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Main navigation">
         <label class="nav-label" for="tab-perfil" data-i18n="nav_perfil">Profile</label>
         <label class="nav-label" for="tab-pesquisa" data-i18n="nav_pesquisa">Research</label>
         <label class="nav-label" for="tab-arte" data-i18n="nav_arte">Art</label>
@@ -717,7 +504,7 @@
       <section id="view-arte" class="view">
         <div class="section-label" data-i18n="art_label">Artistic practice</div>
         <h2 class="section-heading" data-i18n="art_heading">Sound <span class="heading-muted">&amp; Stage</span></h2>
-        <p style="color:var(--muted); max-width:none; font-size:15px; margin-bottom:24px;" data-i18n="art_intro">
+        <p class="view-intro wide" data-i18n="art_intro">
           Works in non-idiomatic improvisation, electronic music, performing arts, and writing.
         </p>
         <nav class="page-jump" aria-label="Art sections">
@@ -730,31 +517,22 @@
         <article class="art-block">
           <div><div class="art-period">2025-05 — 2026-07</div><div class="art-loc" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
           <div>
-            <h3 class="art-title" data-i18n="art_1_title">Laboratório de Improvisação Objeto e Processo</h3>
+            <h3 class="art-title">Laboratório de Improvisação Objeto e Processo</h3>
             <div class="art-role" data-i18n="art_1_role">Violinist &amp; thereminist</div>
             <p class="art-desc" data-i18n="art_1_desc">University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.</p>
           </div>
           <div class="art-carousel-col" data-carousel="music">
             <div class="art-carousel-frame">
               <div class="art-slide active" data-caption="Foto 01 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Performance 01</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Performance 01</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="musica-01.jpg" alt="Lucca Gadelha Greco — performance 01" /> -->
               </div>
               <div class="art-slide" data-caption="Foto 02 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Performance 02</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Performance 02</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="musica-02.jpg" alt="Lucca Gadelha Greco — performance 02" /> -->
               </div>
               <div class="art-slide" data-caption="Foto 03 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Performance 03</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Performance 03</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="musica-03.jpg" alt="Lucca Gadelha Greco — performance 03" /> -->
               </div>
             </div>
@@ -768,34 +546,26 @@
             </div>
           </div>
         </article>
+
         <article class="art-block">
           <div><div class="art-period">2022 — 2026</div><div class="art-loc" data-i18n="loc_brasilia">Brasília, Brazil</div></div>
           <div>
-            <h3 class="art-title" data-i18n="art_2_title">En Classe et en Scène</h3>
+            <h3 class="art-title">En Classe et en Scène</h3>
             <div class="art-role" data-i18n="art_2_role">Actor, composer &amp; sound designer</div>
             <p class="art-desc" data-i18n="art_2_desc">French-language university theater group; original sound design and graphic scores for stage productions.</p>
           </div>
           <div class="art-carousel-col" data-carousel="theater">
             <div class="art-carousel-frame">
               <div class="art-slide active" data-caption="Foto 01 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Stage 01</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Stage 01</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="teatro-01.jpg" alt="Lucca Gadelha Greco — atuação 01" /> -->
               </div>
               <div class="art-slide" data-caption="Foto 02 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Stage 02</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Stage 02</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="teatro-02.jpg" alt="Lucca Gadelha Greco — atuação 02" /> -->
               </div>
               <div class="art-slide" data-caption="Foto 03 · [Crédito ou legenda]">
-                <div class="photo-placeholder">
-                  <div class="ph-title">Stage 03</div>
-                  <div class="ph-desc">Retrato (4:5)</div>
-                </div>
+                <div class="photo-placeholder"><div class="ph-title">Stage 03</div><div class="ph-desc">Retrato (4:5)</div></div>
                 <!-- <img src="teatro-03.jpg" alt="Lucca Gadelha Greco — atuação 03" /> -->
               </div>
             </div>
@@ -813,7 +583,7 @@
         <article class="art-block">
           <div><div class="art-period">2025-</div></div>
           <div>
-            <h3 class="art-title" style="font-family: 'Inter', sans-serif; letter-spacing: 0.04em;">ΛƧPΛƧIΛ</h3>
+            <h3 class="art-title stylized-name">ΛƧPΛƧIΛ</h3>
             <div class="art-role" data-i18n="art_3_role">Experimental electronic music</div>
             <p class="art-desc" data-i18n="art_3_desc">Personal experimental electronic music project centered on FM synthesis, exploring timbral modulation, algorithmic textures, and non-linear sonic structures.</p>
           </div>
@@ -837,14 +607,14 @@
                 <div class="ph-desc">4:5</div>
               </div>
               <!-- Para ativar: suba livro-capa.jpg na raiz e descomente a linha abaixo -->
-              <!-- <img src="livro-capa.jpg" alt="Tema do Amado Viajante — capa" /> -->
+              <!-- <img src="livro-capa.jpg" alt="Tema do Amado Viajante — capa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /> -->
             </div>
           </div>
         </article>
 
         <div class="sub-heading" id="sec-art-audio"><span data-i18n="art_audio_h">Audio archive</span></div>
         <div class="soundcloud-box">
-          <strong class="mono" style="font-size:11px; color:var(--accent); display:block; margin-bottom:14px;" data-i18n="art_ph_k">SOUNDCLOUD</strong>
+          <strong class="mono" style="font-size:11px; color:var(--accent); display:block; margin-bottom:14px;">SOUNDCLOUD</strong>
           <div class="soundcloud-list">
             <div class="soundcloud-item">
               <div class="soundcloud-artist">Laboratório de Improvisação Objeto e Processo</div>
@@ -864,7 +634,7 @@
               </iframe>
             </div>
             <div class="soundcloud-item">
-              <div class="soundcloud-artist" style="font-family: 'Inter', sans-serif; letter-spacing: 0.04em;">ΛƧPΛƧIΛ</div>
+              <div class="soundcloud-artist stylized-name">ΛƧPΛƧIΛ</div>
               <iframe
                 title="SoundCloud — Lens Flare"
                 scrolling="no"
@@ -879,9 +649,9 @@
       <section id="view-codigo" class="view">
         <div id="codigo-list-view">
           <div class="section-label" data-i18n="code_label">GitHub · greco-lucca</div>
-          <h2 class="section-heading" data-i18n="code_heading">Code &amp; Repositories</h2>
-          <p style="color:var(--muted); max-width:64ch; font-size:14.5px; margin-bottom:24px;" data-i18n="code_intro">
-            Public repositories pulled directly from <a class="doi-link" style="margin-top:0;" href="https://github.com/greco-lucca" target="_blank" rel="noopener">github.com/greco-lucca ↗</a>. Click any repository to inspect its description and link.
+          <h2 class="section-heading" data-i18n="code_heading">Repositories</h2>
+          <p class="view-intro" data-i18n="code_intro">
+            Public repositories pulled directly from github.com/greco-lucca. Click any repository to inspect its description and link.
           </p>
           <div class="index-list" id="repos-container">
             <div class="index-row"><div class="index-date">—</div><div><div class="index-title mono" style="font-size:13.5px; color:var(--muted);" data-i18n="code_loading">Loading repositories from GitHub…</div></div><div class="index-meta"></div></div>
@@ -901,31 +671,16 @@
         <h2 class="section-heading" data-i18n="con_heading">Contact</h2>
         <div class="contact-grid">
           <div>
-            <p style="color:var(--muted); font-size:14.5px; margin-bottom:18px; max-width:44ch;" data-i18n="con_desc">For any inquiries, collaborations, or projects, you can write to:</p>
+            <p class="view-intro narrow" data-i18n="con_desc">For any inquiries, collaborations, or projects, you can write to:</p>
             <a class="contact-email" href="mailto:lucca.gadelha-greco@etu.u-paris.fr">lucca.gadelha-greco@etu.u-paris.fr</a>
           </div>
           <div>
-            <div class="sub-heading" style="margin-top:0;"><span data-i18n="con_links_h">Liens</span></div>
-            <a class="link-row" href="https://orcid.org/0009-0006-9721-6829" target="_blank" rel="noopener">
-              <span>ORCID</span>
-              <span>↗</span>
-            </a>
-            <a class="link-row" href="https://scholar.google.com.br/citations?user=WQn97v8AAAAJ" target="_blank" rel="noopener">
-              <span>Google Scholar</span>
-              <span>↗</span>
-            </a>
-            <a class="link-row" href="https://www.researchgate.net/profile/Lucca-Gadelha-Greco" target="_blank" rel="noopener">
-              <span>ResearchGate</span>
-              <span>↗</span>
-            </a>
-            <a class="link-row" href="https://github.com/greco-lucca" target="_blank" rel="noopener">
-              <span>GitHub</span>
-              <span>↗</span>
-            </a>
-            <a class="link-row" href="https://www.linkedin.com/in/lucca-gadelha-greco" target="_blank" rel="noopener">
-              <span>LinkedIn</span>
-              <span>↗</span>
-            </a>
+            <div class="sub-heading" style="margin-top:0;"><span data-i18n="con_links_h">Links</span></div>
+            <a class="link-row" href="https://orcid.org/0009-0006-9721-6829" target="_blank" rel="noopener"><span>ORCID</span><span>↗</span></a>
+            <a class="link-row" href="https://scholar.google.com.br/citations?user=WQn97v8AAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><span>↗</span></a>
+            <a class="link-row" href="https://www.researchgate.net/profile/Lucca-Gadelha-Greco" target="_blank" rel="noopener"><span>ResearchGate</span><span>↗</span></a>
+            <a class="link-row" href="https://github.com/greco-lucca" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+            <a class="link-row" href="https://www.linkedin.com/in/lucca-gadelha-greco" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
           </div>
         </div>
       </section>
@@ -951,13 +706,16 @@
           meta_deg_v: 'Bach. em Linguística Teórica, Experimental e Computacional (2027) · Mestrado em Filosofia (2026) · Lic. em Letras Francês (2023)',
           meta_contact_k: 'Contato',
           ph_title: 'Retrato Profissional', ph_desc: 'Espaço reservado para fotografia (4:5).', photo_cap: 'Foto: [Crédito do fotógrafo]',
-          loc_paris: 'Paris, França', loc_brasilia: 'Brasília, Brasil', loc_sp: 'São Paulo, Brasil', loc_nijmegen: 'Nijmegen, Países Baixos', loc_uberlandia: 'Uberlândia, Brasil',
+          loc_paris: 'Paris, França', loc_brasilia: 'Brasília, Brasil', loc_sp: 'São Paulo, Brasil', loc_nijmegen: 'Nijmegen, Países Baixos',
           res_label: 'Trajetória acadêmica',
           res_heading: 'Pesquisa <span class="heading-muted">&amp; Formação</span>',
           jump_res_1: '01 Interesses', jump_res_2: '02 Experiência', jump_res_3: '03 Publicações',
           jump_res_4: '04 Comunicações', jump_res_5: '05 Formação', jump_res_6: '06 Ensino',
           res_int_h: 'Interesses de pesquisa',
-          int_1: 'Cognição musical', int_1_a: 'Arquitetônica para uma ciência da cognição musical', int_1_b: 'Improvisação não idiomática como objeto empírico', int_1_c: 'Natureza e aquisição da faculdade musical', int_2: 'Linguística formal e cognitiva', int_2_a: 'Fonética acústica', int_2_b: 'Fonologia experimental', int_2_c: 'Sintaxe e semântica contrastivas de línguas românicas', int_3: 'Epistemologia das ciências cognitivas', int_3_a: 'Empirização da psicologia cognitiva', int_3_b: 'Fundamentos e heurística da linguística gerativa', int_4: 'Filosofia do século XVII', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
+          int_1: 'Cognição musical', int_1_a: 'Arquitetônica para uma ciência da cognição musical', int_1_b: 'Improvisação não idiomática como objeto empírico', int_1_c: 'Natureza e aquisição da faculdade musical',
+          int_2: 'Linguística formal e cognitiva', int_2_a: 'Fonética acústica', int_2_b: 'Fonologia experimental', int_2_c: 'Sintaxe e semântica contrastivas de línguas românicas',
+          int_3: 'Epistemologia das ciências cognitivas', int_3_a: 'Empirização da psicologia cognitiva', int_3_b: 'Fundamentos e heurística da linguística gerativa',
+          int_4: 'Filosofia do século XVII', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Experiência de pesquisa',
           re_1_t: 'Estagiário de pesquisa — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Orient. Birgit Knudsen &amp; Antje Meyer. Codificação fonológica e métodos comportamentais; replicação de Meyer (1990) sobre planejamento da fala sob linhas de base contemporâneas de resposta visual.',
@@ -1005,20 +763,18 @@
           art_heading: 'Som <span class="heading-muted">&amp; Cena</span>',
           jump_art_1: '01 Coletivos', jump_art_2: '02 Escrita', jump_art_3: '03 Arquivo de áudio',
           art_intro: 'Trabalhos em improvisação não idiomática, música eletrônica, artes cênicas e escrita.', art_exp_h: 'Atuação e coletivos',
-          art_1_title: 'Laboratório de Improvisação Objeto e Processo',
           art_1_role: 'Violinista e teremista', art_1_desc: 'Grupo universitário de pesquisa e performance dedicado à música improvisada não idiomática, explorando escuta coletiva, gestualidade e timbres estendidos no violino e no teremim.',
-          art_2_title: 'En Classe et en Scène',
           art_2_role: 'Ator, compositor e sound designer', art_2_desc: 'Grupo universitário de teatro em língua francesa; criação de desenho sonoro original e partituras gráficas para montagens cênicas.',
           art_3_role: 'Música eletrônica experimental', art_3_desc: 'Projeto pessoal de música eletrônica experimental focado em sintetizadores FM, explorando modulação tímbrica, texturas algorítmicas e estruturas sonoras não lineares.',
           art_book_h: 'Escrita', art_book_meta: 'Poesia · ISBN 978-65-5900-529-1', art_book_link: 'Editora ↗', art_book_ph_t: 'Capa',
-          art_audio_h: 'Arquivo de áudio', art_ph_k: 'SOUNDCLOUD',
+          art_audio_h: 'Arquivo de áudio',
           code_label: 'GitHub · greco-lucca', code_heading: 'Repositórios',
           code_intro: 'Repositórios públicos obtidos diretamente de github.com/greco-lucca. Clique em qualquer repositório para abrir a descrição e o link.',
           code_loading: 'Carregando repositórios do GitHub…',
           code_empty: 'Nenhum repositório público encontrado em github.com/greco-lucca ainda.',
           code_error: 'Não foi possível carregar os repositórios agora. Visite github.com/greco-lucca diretamente.',
           back_repos: '← Voltar para Código',
-          con_label: 'Correspondência', con_heading: 'Contato', con_desc: 'Para qualquer solicitação, colaboração ou projeto, você pode escrever para:', con_loc: 'Paris, França', con_links_h: 'Links'
+          con_label: 'Correspondência', con_heading: 'Contato', con_desc: 'Para qualquer solicitação, colaboração ou projeto, você pode escrever para:', con_links_h: 'Links'
         },
         fr: {
           nav_perfil: 'Profil', nav_pesquisa: 'Recherche', nav_arte: 'Art', nav_codigo: 'Code', nav_contato: 'Contact',
@@ -1031,13 +787,16 @@
           meta_deg_v: 'Licence en Linguistique Théorique, Expérimentale et Informatique (2027) · Master en Philosophie (2026) · Licence en Langue et Littérature Françaises (2023)',
           meta_contact_k: 'Contact',
           ph_title: 'Portrait Professionnel', ph_desc: 'Espace réservé pour une photographie (4:5).', photo_cap: 'Photo : [Crédit photographe]',
-          loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brésil', loc_sp: 'São Paulo, Brésil', loc_nijmegen: 'Nimègue, Pays-Bas', loc_uberlandia: 'Uberlândia, Brésil',
+          loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brésil', loc_sp: 'São Paulo, Brésil', loc_nijmegen: 'Nimègue, Pays-Bas',
           res_label: 'Parcours académique',
           res_heading: 'Recherche <span class="heading-muted">&amp; Formation</span>',
           jump_res_1: '01 Intérêts', jump_res_2: '02 Expérience', jump_res_3: '03 Publications',
           jump_res_4: '04 Communications', jump_res_5: '05 Formation', jump_res_6: '06 Enseignement',
           res_int_h: 'Intérêts de recherche',
-          int_1: 'Cognition musicale', int_1_a: 'Architectonique pour une science de la cognition musicale', int_1_b: 'L’improvisation non idiomatique comme objet empirique', int_1_c: 'Nature et acquisition de la faculté musicale', int_2: 'Linguistique formelle et cognitive', int_2_a: 'Phonétique acoustique', int_2_b: 'Phonologie expérimentale', int_2_c: 'Syntaxe et sémantique contrastives des langues romanes', int_3: 'Épistémologie des sciences cognitives', int_3_a: 'Empirisation de la psychologie cognitive', int_3_b: 'Fondements et heuristique de la linguistique générative', int_4: 'Philosophie du XVIIe siècle', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
+          int_1: 'Cognition musicale', int_1_a: 'Architectonique pour une science de la cognition musicale', int_1_b: 'L’improvisation non idiomatique comme objet empirique', int_1_c: 'Nature et acquisition de la faculté musicale',
+          int_2: 'Linguistique formelle et cognitive', int_2_a: 'Phonétique acoustique', int_2_b: 'Phonologie expérimentale', int_2_c: 'Syntaxe et sémantique contrastives des langues romanes',
+          int_3: 'Épistémologie des sciences cognitives', int_3_a: 'Empirisation de la psychologie cognitive', int_3_b: 'Fondements et heuristique de la linguistique générative',
+          int_4: 'Philosophie du XVIIe siècle', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Expérience de recherche',
           re_1_t: 'Stagiaire de recherche — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Dir. Birgit Knudsen &amp; Antje Meyer. Encodage phonologique et méthodes comportementales ; réplication de Meyer (1990) sur la planification de la parole.',
@@ -1085,20 +844,18 @@
           art_heading: 'Son <span class="heading-muted">&amp; Scène</span>',
           jump_art_1: '01 Collectifs', jump_art_2: '02 Écriture', jump_art_3: '03 Archive audio',
           art_intro: 'Travaux en improvisation non idiomatique, musique électronique, arts de la scène et écriture.', art_exp_h: 'Collectifs et projets',
-          art_1_title: 'Laboratório de Improvisação Objeto e Processo',
           art_1_role: 'Violoniste et thérémiste', art_1_desc: 'Groupe universitaire de recherche et performance dédié à la musique improvisée non idiomatique, explorant écoute collective, gestualité et timbres étendus.',
-          art_2_title: 'En Classe et en Scène',
           art_2_role: 'Comédien, compositeur et designer sonore', art_2_desc: 'Troupe universitaire de théâtre francophone ; création sonore originale et partitions graphiques pour la scène.',
           art_3_role: 'Musique électronique expérimentale', art_3_desc: 'Projet personnel de musique électronique expérimentale centré sur la synthèse FM, explorant la modulation de timbre, les textures algorithmiques et les structures sonores non linéaires.',
           art_book_h: 'Écriture', art_book_meta: 'Poésie · ISBN 978-65-5900-529-1', art_book_link: 'Éditeur ↗', art_book_ph_t: 'Couverture',
-          art_audio_h: 'Archive audio', art_ph_k: 'SOUNDCLOUD',
+          art_audio_h: 'Archive audio',
           code_label: 'GitHub · greco-lucca', code_heading: 'Dépôts',
           code_intro: 'Dépôts publics récupérés directement depuis github.com/greco-lucca. Cliquez sur un dépôt pour lire sa description et ouvrir le lien.',
           code_loading: 'Chargement des dépôts depuis GitHub…',
           code_empty: 'Aucun dépôt public trouvé sur github.com/greco-lucca pour le moment.',
           code_error: 'Impossible de charger les dépôts pour le moment. Visitez github.com/greco-lucca directement.',
           back_repos: '← Retour au Code',
-          con_label: 'Correspondance', con_heading: 'Contact', con_desc: 'Pour toute demande, collaboration ou projet, vous pouvez m’écrire à :', con_loc: 'Paris, France', con_links_h: 'Liens'
+          con_label: 'Correspondance', con_heading: 'Contact', con_desc: 'Pour toute demande, collaboration ou projet, vous pouvez m’écrire à :', con_links_h: 'Liens'
         },
         en: {
           nav_perfil: 'Profile', nav_pesquisa: 'Research', nav_arte: 'Art', nav_codigo: 'Code', nav_contato: 'Contact',
@@ -1111,13 +868,16 @@
           meta_deg_v: 'BSc in Theoretical, Experimental and Computational Linguistics (2027) · MA in Philosophy (2026) · BA in French Language and Literature (2023)',
           meta_contact_k: 'Contact',
           ph_title: 'Professional Portrait', ph_desc: 'Reserved space for a photograph (4:5).', photo_cap: 'Photo: [Photographer credit]',
-          loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brazil', loc_sp: 'São Paulo, Brazil', loc_nijmegen: 'Nijmegen, Netherlands', loc_uberlandia: 'Uberlândia, Brazil',
+          loc_paris: 'Paris, France', loc_brasilia: 'Brasília, Brazil', loc_sp: 'São Paulo, Brazil', loc_nijmegen: 'Nijmegen, Netherlands',
           res_label: 'Academic record',
           res_heading: 'Research <span class="heading-muted">&amp; Education</span>',
           jump_res_1: '01 Interests', jump_res_2: '02 Experience', jump_res_3: '03 Publications',
           jump_res_4: '04 Talks', jump_res_5: '05 Education', jump_res_6: '06 Teaching',
           res_int_h: 'Research interests',
-          int_1: 'Music cognition', int_1_a: 'Architectonics for a science of music cognition', int_1_b: 'Nature and acquisition of the musical faculty', int_1_c: 'Non-idiomatic improvisation as an empirical object', int_2: 'Formal and cognitive linguistics', int_2_a: 'Acoustic phonetics', int_2_b: 'Contrastive syntax and semantics of Romance languages', int_2_c: 'Experimental phonology', int_3: 'Epistemology of cognitive sciences', int_3_a: 'Empiricization of cognitive psychology', int_3_b: 'Foundations and heuristics of generative linguistics', int_4: 'Seventeenth-century philosophy', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
+          int_1: 'Music cognition', int_1_a: 'Architectonics for a science of music cognition', int_1_b: 'Nature and acquisition of the musical faculty', int_1_c: 'Non-idiomatic improvisation as an empirical object',
+          int_2: 'Formal and cognitive linguistics', int_2_a: 'Acoustic phonetics', int_2_b: 'Contrastive syntax and semantics of Romance languages', int_2_c: 'Experimental phonology',
+          int_3: 'Epistemology of cognitive sciences', int_3_a: 'Empiricization of cognitive psychology', int_3_b: 'Foundations and heuristics of generative linguistics',
+          int_4: 'Seventeenth-century philosophy', int_4_a: 'René Descartes', int_4_b: 'Antoine Arnauld', int_4_c: 'Baruch Spinoza',
           res_exp_h: 'Research experience',
           re_1_t: 'Research Intern — Max Planck Institute for Psycholinguistics',
           re_1_d: 'Adv. Birgit Knudsen &amp; Antje Meyer. Phonological encoding and behavioral methods; replication of Meyer (1990) on speech planning under contemporary visual-response baselines.',
@@ -1165,27 +925,26 @@
           art_heading: 'Sound <span class="heading-muted">&amp; Stage</span>',
           jump_art_1: '01 Ensembles', jump_art_2: '02 Writing', jump_art_3: '03 Audio archive',
           art_intro: 'Works in non-idiomatic improvisation, electronic music, performing arts, and writing.', art_exp_h: 'Ensembles &amp; projects',
-          art_1_title: 'Laboratório de Improvisação Objeto e Processo',
           art_1_role: 'Violinist &amp; thereminist', art_1_desc: 'University research and performance group dedicated to non-idiomatically improvised music, exploring collective listening, gesture, and extended techniques.',
-          art_2_title: 'En Classe et en Scène',
           art_2_role: 'Actor, composer &amp; sound designer', art_2_desc: 'French-language university theater group; original sound design and graphic scores for stage productions.',
           art_3_role: 'Experimental electronic music', art_3_desc: 'Personal experimental electronic music project centered on FM synthesis, exploring timbral modulation, algorithmic textures, and non-linear sonic structures.',
           art_book_h: 'Writing', art_book_meta: 'Poetry · ISBN 978-65-5900-529-1', art_book_link: 'Publisher ↗', art_book_ph_t: 'Cover',
-          art_audio_h: 'Audio archive', art_ph_k: 'SOUNDCLOUD',
+          art_audio_h: 'Audio archive',
           code_label: 'GitHub · greco-lucca', code_heading: 'Repositories',
           code_intro: 'Public repositories pulled directly from github.com/greco-lucca. Click any repository to inspect its description and link.',
           code_loading: 'Loading repositories from GitHub…',
           code_empty: 'No public repositories found on github.com/greco-lucca yet.',
           code_error: 'Unable to load repositories right now. Visit github.com/greco-lucca directly.',
           back_repos: '← Back to Code',
-          con_label: 'Correspondence', con_heading: 'Contact', con_desc: 'For any inquiries, collaborations, or projects, you can write to:', con_loc: 'Paris, France', con_links_h: 'Links'
+          con_label: 'Correspondence', con_heading: 'Contact', con_desc: 'For any inquiries, collaborations, or projects, you can write to:', con_links_h: 'Links'
         }
       };
 
       var GITHUB_USER = 'greco-lucca';
+      var EXCLUDED_REPOS = ['greco-lucca.github.io', 'communis-notitia'];
       var currentLang = 'en';
       var activeRepos = [];
-      var reposState = 'loading'; // 'loading' | 'loaded' | 'empty' | 'error'
+      var reposState = 'loading';
 
       function applyLang(lang) {
         currentLang = lang;
@@ -1207,12 +966,9 @@
           c.innerHTML = '<div class="index-row"><div class="index-date">—</div><div><div class="index-title mono" style="font-size:13.5px; color:var(--muted);">' + i18n[currentLang].code_loading + '</div></div><div class="index-meta"></div></div>';
           return;
         }
-        if (reposState === 'empty') {
-          c.innerHTML = '<div class="index-row"><div class="index-date">—</div><div><div class="index-title" style="font-size:14px; color:var(--muted);">' + i18n[currentLang].code_empty + '</div><a class="doi-link" href="https://github.com/' + GITHUB_USER + '" target="_blank" rel="noopener">github.com/' + GITHUB_USER + ' ↗</a></div><div class="index-meta"></div></div>';
-          return;
-        }
-        if (reposState === 'error') {
-          c.innerHTML = '<div class="index-row"><div class="index-date">—</div><div><div class="index-title" style="font-size:14px; color:var(--muted);">' + i18n[currentLang].code_error + '</div><a class="doi-link" href="https://github.com/' + GITHUB_USER + '" target="_blank" rel="noopener">github.com/' + GITHUB_USER + ' ↗</a></div><div class="index-meta"></div></div>';
+        if (reposState === 'empty' || reposState === 'error') {
+          var msg = reposState === 'empty' ? i18n[currentLang].code_empty : i18n[currentLang].code_error;
+          c.innerHTML = '<div class="index-row"><div class="index-date">—</div><div><div class="index-title" style="font-size:14px; color:var(--muted);">' + msg + '</div><a class="doi-link" href="https://github.com/' + GITHUB_USER + '" target="_blank" rel="noopener">github.com/' + GITHUB_USER + ' ↗</a></div><div class="index-meta"></div></div>';
           return;
         }
         var h = '';
@@ -1222,7 +978,9 @@
         }
         c.innerHTML = h;
         var rows = c.querySelectorAll('[data-repo-idx]');
-        for (var j = 0; j < rows.length; j++) rows[j].addEventListener('click', function () { openRepo(parseInt(this.getAttribute('data-repo-idx'), 10)); });
+        for (var j = 0; j < rows.length; j++) {
+          rows[j].addEventListener('click', function () { openRepo(parseInt(this.getAttribute('data-repo-idx'), 10)); });
+        }
       }
 
       function openRepo(idx) {
@@ -1244,18 +1002,10 @@
         fetch('https://api.github.com/users/' + encodeURIComponent(GITHUB_USER) + '/repos?sort=updated&per_page=20')
           .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
           .then(function (data) {
-            var EXCLUDED_REPOS = ['greco-lucca.github.io', 'communis-notitia'];
             var filtered = Array.isArray(data)
-              ? data.filter(function (repo) {
-                  return EXCLUDED_REPOS.indexOf((repo.name || '').toLowerCase()) === -1;
-                })
+              ? data.filter(function (repo) { return EXCLUDED_REPOS.indexOf((repo.name || '').toLowerCase()) === -1; })
               : [];
-            if (!filtered.length) {
-              activeRepos = [];
-              reposState = 'empty';
-              renderRepos();
-              return;
-            }
+            if (!filtered.length) { activeRepos = []; reposState = 'empty'; renderRepos(); return; }
             activeRepos = filtered.map(function (repo) {
               return {
                 name: repo.name,
@@ -1269,19 +1019,8 @@
             reposState = 'loaded';
             renderRepos();
           })
-          .catch(function () {
-            activeRepos = [];
-            reposState = 'error';
-            renderRepos();
-          });
+          .catch(function () { activeRepos = []; reposState = 'error'; renderRepos(); });
       }
-
-      var lb = document.querySelectorAll('.lang-btn');
-      for (var i = 0; i < lb.length; i++) lb[i].addEventListener('click', function () { applyLang(this.getAttribute('data-lang')); });
-      document.getElementById('back-to-repos').addEventListener('click', function () {
-        document.getElementById('codigo-reader-view').style.display = 'none';
-        document.getElementById('codigo-list-view').style.display = 'block';
-      });
 
       function initCarousels() {
         var carousels = document.querySelectorAll('[data-carousel]');
@@ -1293,28 +1032,17 @@
             var captionEl = el.querySelector('.carousel-caption');
             var counterEl = el.querySelector('.carousel-counter');
             if (!slides.length) return;
-            var idx = 0;
-            var timer = null;
+            var idx = 0, timer = null;
 
             function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
             function show(n) {
               idx = (n + slides.length) % slides.length;
-              for (var s = 0; s < slides.length; s++) {
-                slides[s].classList.toggle('active', s === idx);
-              }
+              for (var s = 0; s < slides.length; s++) slides[s].classList.toggle('active', s === idx);
               if (captionEl) captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
               if (counterEl) counterEl.textContent = pad(idx + 1) + '/' + pad(slides.length);
             }
-
-            function startAuto() {
-              stopAuto();
-              timer = setInterval(function () { show(idx + 1); }, 4500);
-            }
-
-            function stopAuto() {
-              if (timer) { clearInterval(timer); timer = null; }
-            }
+            function startAuto() { stopAuto(); timer = setInterval(function () { show(idx + 1); }, 4500); }
+            function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
 
             if (prevBtn) prevBtn.addEventListener('click', function () { show(idx - 1); startAuto(); });
             if (nextBtn) nextBtn.addEventListener('click', function () { show(idx + 1); startAuto(); });
@@ -1326,6 +1054,13 @@
           })(carousels[i]);
         }
       }
+
+      var lb = document.querySelectorAll('.lang-btn');
+      for (var i = 0; i < lb.length; i++) lb[i].addEventListener('click', function () { applyLang(this.getAttribute('data-lang')); });
+      document.getElementById('back-to-repos').addEventListener('click', function () {
+        document.getElementById('codigo-reader-view').style.display = 'none';
+        document.getElementById('codigo-list-view').style.display = 'block';
+      });
 
       initCarousels();
       applyLang('en');
